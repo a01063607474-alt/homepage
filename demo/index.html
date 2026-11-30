@@ -22,7 +22,7 @@
   대표점장 지시 : 기능 전부 X · 간단·심플 · 장점만 쏙쏙 · 단점 X → 3차 「퀄리티가 별로」 → 디자인을 새로.
   ▸ 체험 3개 : ① 카톡 링크 (공신폰 ↔ 일반 스마트폰 비교) ② 필요한 앱은 그대로 ③ 부모님 폰 → 아이 폰 바로 반영
   ▸ 파일 하나 + 글꼴(Pretendard CDN · 못 받으면 기본 글꼴) · 서버 요청 0 · 손님 정보 안 받음.
-  ▸ 쓰면 안 되는 말 : 가격 · 경쟁사 실명 · 「국내유일」 · 위치 기능 · 「잠겨도 전화·문자 그대로」.
+  ▸ 쓰면 안 되는 말 : 가격 숫자(만원 등) · 경쟁사 실명 · 「국내유일」 · 위치 기능 · 「잠겨도 전화·문자 그대로」 · 「비대면은 SKT만」(광고에 안 넣기로 함).
     비교 대상은 「일반 스마트폰」이다(다른 공신폰·업체 아님).
   ▸ 2차판(11-25)은 시내모바일/홈페이지_보관/demo 2차 (11월25일)/ 에 있다.
 -->
@@ -259,6 +259,10 @@ svg{display:block}
 .pl .e{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;margin-bottom:12px}
 .pl b{display:block;font-size:15.5px;font-weight:800;line-height:1.35;letter-spacing:-.3px}
 .pl span{display:block;margin-top:5px;font-size:13px;color:var(--sub);line-height:1.5}
+.pl.hot{box-shadow:0 0 0 1.5px rgba(255,122,89,.28),var(--sh)}
+.pl.hot>b{color:var(--ink)}
+.pl.hot span b.x{display:inline;font-size:inherit;color:var(--ink);font-weight:800}
+.pl.hot em{display:block;margin-top:7px;font-style:normal;font-size:12.5px;font-weight:700;color:#D9603F;line-height:1.4}
 
 /* 시작 순서 */
 .how{margin:34px 16px 0;background:#fff;border-radius:28px;box-shadow:var(--sh);padding:24px 20px}
@@ -500,9 +504,9 @@ svg{display:block}
     <h2 class="sect rv">그리고, 이런 점이<br>든든해요</h2>
     <div class="pgrid">
       <div class="pl rv"><div class="e" style="background:var(--coralS);color:var(--coral)"><svg width="22" height="22"><use href="#i-lock"/></svg></div><b>아이 혼자서는<br>못 풀어요</b><span>초기화해도 매장에서 잡아 드린 계정이 있어야 해요.</span></div>
-      <div class="pl rv"><div class="e" style="background:var(--greenS);color:var(--green)"><svg width="22" height="22"><use href="#i-phone"/></svg></div><b>지금 쓰던 폰<br>그대로</b><span>사진 · 연락처 · 카톡 대화는 그대로 두고 세팅해요.</span></div>
       <div class="pl rv"><div class="e" style="background:var(--blueS);color:var(--blue)"><svg width="22" height="22"><use href="#i-tool"/></svg></div><b>처음 한 번만<br>오시면 돼요</b><span>그다음엔 전화 · 카톡 한 통이면 원격으로 잡아 드려요.</span></div>
       <div class="pl rv"><div class="e" style="background:var(--warmS);color:var(--warm)"><svg width="22" height="22"><use href="#i-sync"/></svg></div><b>새 우회 길은<br>알아서 막혀요</b><span>막는 기능이 자동 업데이트로 계속 들어가요.</span></div>
+      <div class="pl hot rv"><div class="e" style="background:var(--coralS);font-size:20px">🔥</div><b>파격 할인<br>개통 조건</b><span>부가서비스 · 제휴카드 <b class="x">없이도</b> 파격 할인으로 개통해요.</span><em>지금 쓰던 폰 그대로도 작업이 가능해요!</em></div>
     </div>
   </section>
 
