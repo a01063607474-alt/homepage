@@ -12,147 +12,301 @@
 <meta property="og:image" content="https://xn--220bu2qh5al4oi8f.com/logo.png">
 <meta property="og:site_name" content="시내모바일">
 <meta property="og:locale" content="ko_KR">
-<meta name="theme-color" content="#FBF6EE">
+<meta name="theme-color" content="#FAF7F2">
 <link rel="icon" href="../logo-m.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <!--
-  📱 온라인 체험판 (2차 · 2026-11-25 · 간단판)
+  📱 온라인 체험판 (3차 · 2026-11-30 · 디자인 다시)
   카톡·온라인 상담 때 「체험판 써 보세요」 하고 보내는 링크.
-  대표점장 지시 : 기능 전부 X · 간단·심플 · 장점만 쏙쏙 · 단점 X.
-  ▸ 눌러 보는 화면 3개(카톡 링크 막힘 / 필요한 앱은 그대로 / 부모님 폰으로 시간 정하기) + 든든한 점 4줄 + 상담 버튼.
-  ▸ 파일 하나로 끝난다(서버 요청 0 · 손님 정보 안 받음). 1차판(부모웹앱 통째 시연)은 시내모바일/홈페이지_보관/demo 1차 (11월24일)/ 에 있다.
-  ▸ 쓰면 안 되는 말 : 가격 · 「비대면/온라인/택배 개통」 · 경쟁사 실명 · 「국내유일」 · 위치 기능 · 「잠겨도 전화·문자 그대로」.
+  대표점장 지시 : 기능 전부 X · 간단·심플 · 장점만 쏙쏙 · 단점 X → 3차 「퀄리티가 별로」 → 디자인을 새로.
+  ▸ 체험 3개 : ① 카톡 링크 (공신폰 ↔ 일반 스마트폰 비교) ② 필요한 앱은 그대로 ③ 부모님 폰 → 아이 폰 바로 반영
+  ▸ 파일 하나 + 글꼴(Pretendard CDN · 못 받으면 기본 글꼴) · 서버 요청 0 · 손님 정보 안 받음.
+  ▸ 쓰면 안 되는 말 : 가격 · 경쟁사 실명 · 「국내유일」 · 위치 기능 · 「잠겨도 전화·문자 그대로」.
+    비교 대상은 「일반 스마트폰」이다(다른 공신폰·업체 아님).
+  ▸ 2차판(11-25)은 시내모바일/홈페이지_보관/demo 2차 (11월25일)/ 에 있다.
 -->
 <style>
 :root{
-  --bg:#FBF6EE; --card:#fff; --ink:#1F2A37; --sub:#5B6676; --mute:#98A2AE; --line:#EFE6D9;
-  --blue:#3D6BF0; --blueS:#EAF0FF; --green:#1F9D6B; --greenS:#E4F6EE; --coral:#FF7A59; --coralS:#FFEDE6;
-  --warm:#FFB547; --warmS:#FFF3DC; --kakao:#FEE500;
-  --sh:0 8px 26px rgba(90,65,30,.08);
-  --font:-apple-system,"SamsungOne","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+  --bg:#FAF7F2; --card:#fff; --ink:#191F28; --sub:#4E5968; --mute:#8B95A1; --line:#EEE8DF;
+  --blue:#3D6BF0; --blueD:#2B53C9; --blueS:#EBF1FF; --green:#14A06B; --greenS:#E3F6EC;
+  --coral:#FF7A59; --coralS:#FFEEE8; --warm:#F5A524; --warmS:#FFF4DB; --red:#E5484D; --redS:#FFECEC;
+  --kakao:#FEE500;
+  --sh:0 1px 2px rgba(60,40,10,.04),0 10px 30px rgba(60,40,10,.07);
+  --font:"Pretendard Variable",Pretendard,-apple-system,"SamsungOne","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
-body{margin:0;background:#F1EADF;font-family:var(--font);color:var(--ink);line-height:1.55;word-break:keep-all}
+body{margin:0;background:#EFE9DF;font-family:var(--font);color:var(--ink);line-height:1.55;word-break:keep-all;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
 a{color:inherit;text-decoration:none}
-.page{max-width:480px;margin:0 auto;background:var(--bg);min-height:100vh;padding-bottom:96px}
+svg{display:block}
+.page{max-width:480px;margin:0 auto;background:var(--bg);min-height:100vh;padding-bottom:100px;overflow:hidden}
+
+/* 나타나기 */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+/* 첫 화면은 바로 보이게 */
+.ani{animation:intro .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes intro{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}*{animation:none!important}}
 
 /* 맨 위 */
-.top{padding:22px 22px 6px;display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:8px;padding:12px 20px;background:rgba(250,247,242,.88);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);font-weight:700;font-size:15px}
 .top img{width:26px;height:26px;border-radius:8px}
-.top .tag{margin-left:auto;font-size:12px;font-weight:700;color:var(--blue);background:var(--blueS);padding:4px 10px;border-radius:99px}
-.hero{padding:18px 22px 8px}
-.hero h1{margin:0;font-size:30px;line-height:1.3;font-weight:800;letter-spacing:-.5px}
-.hero h1 em{font-style:normal;color:var(--blue)}
-.hero p{margin:12px 0 0;color:var(--sub);font-size:16px}
-.hero .hint{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:14px;font-weight:700;color:#8A5A00;background:var(--warmS);padding:8px 14px;border-radius:99px}
+.top .tag{margin-left:auto;font-size:12px;font-weight:700;color:var(--blue);background:var(--blueS);padding:5px 11px;border-radius:99px}
+
+/* 히어로 */
+.hero{padding:22px 22px 6px;position:relative}
+.hero::before{content:"";position:absolute;right:-90px;top:-40px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(61,107,240,.16),rgba(61,107,240,0) 70%);pointer-events:none}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--blueD)}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px rgba(61,107,240,.15)}
+.hero h1{margin:10px 0 0;font-size:34px;line-height:1.28;font-weight:800;letter-spacing:-1px}
+.hero h1 span{background:linear-gradient(transparent 62%,rgba(61,107,240,.22) 62%);color:var(--blue)}
+.hero p{margin:14px 0 0;color:var(--sub);font-size:16.5px;line-height:1.6}
+.vs{margin-top:22px;background:#fff;border-radius:22px;box-shadow:var(--sh);padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vs .col b{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;margin-bottom:8px}
+.vs .col.ok b{color:var(--green)} .vs .col.no b{color:var(--red)}
+.vs ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.vs li{font-size:14px;font-weight:600;padding:7px 10px;border-radius:10px}
+.vs .ok li{background:var(--greenS);color:#0E6B47}
+.vs .no li{background:var(--redS);color:#B42328;text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:rgba(180,35,40,.45)}
+.go{margin-top:18px;display:flex;align-items:center;justify-content:center;gap:8px;height:54px;border-radius:16px;background:var(--ink);color:#fff;font-weight:700;font-size:16px;box-shadow:0 8px 20px rgba(25,31,40,.18)}
+.go svg{animation:dn 1.4s ease-in-out infinite}
+@keyframes dn{50%{transform:translateY(3px)}}
+
+/* 체험 순서 */
+.steps{display:flex;gap:8px;margin:22px 16px 0}
+.steps a{flex:1;background:#fff;border-radius:16px;padding:12px 10px;box-shadow:var(--sh);font-size:13px;font-weight:700;line-height:1.35;color:var(--sub)}
+.steps a b{display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:var(--blueS);color:var(--blue);font-size:12.5px;margin-bottom:6px}
+.steps a.done b{background:var(--green);color:#fff}
 
 /* 체험 카드 */
-.card{background:var(--card);margin:18px 16px 0;border-radius:24px;box-shadow:var(--sh);padding:22px 18px 22px}
-.step{display:inline-block;font-size:12px;font-weight:800;color:var(--blue);background:var(--blueS);border-radius:99px;padding:3px 10px}
-.card h2{margin:10px 0 4px;font-size:21px;line-height:1.35;font-weight:800;letter-spacing:-.3px}
-.card .lead{margin:0;color:var(--sub);font-size:15px}
+.card{background:var(--card);margin:16px 16px 0;border-radius:28px;box-shadow:var(--sh);padding:26px 20px 24px;scroll-margin-top:64px}
+.step{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--blue);background:var(--blueS);border-radius:99px;padding:4px 11px}
+.card h2{margin:12px 0 6px;font-size:23px;line-height:1.36;font-weight:800;letter-spacing:-.6px}
+.card .lead{margin:0;color:var(--sub);font-size:15.5px}
 
-/* 폰 모양 */
-.phone{position:relative;width:250px;height:440px;margin:20px auto 0;border-radius:36px;background:#1E2430;padding:10px;box-shadow:0 14px 30px rgba(30,30,50,.18)}
-.screen{position:relative;width:100%;height:100%;border-radius:28px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
-.notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:60px;height:7px;border-radius:9px;background:#1E2430;opacity:.85;z-index:5}
-.bar{height:44px;flex:none;display:flex;align-items:flex-end;padding:0 14px 8px;font-size:13px;font-weight:800}
+/* 공신폰 ↔ 일반폰 토글 */
+.seg{display:flex;margin:18px auto 0;width:max-content;background:#F2F0EC;border-radius:99px;padding:4px}
+.seg button{font-size:13px;font-weight:700;color:var(--mute);padding:7px 14px;border-radius:99px;transition:all .2s}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.seg button.on.g{color:var(--blue)}
+
+/* 폰 */
+.phone{position:relative;width:256px;height:470px;margin:18px auto 0;border-radius:40px;background:#16191F;padding:9px;box-shadow:0 0 0 1.5px #2C313A inset,0 24px 44px -12px rgba(25,31,40,.35)}
+.screen{position:relative;width:100%;height:100%;border-radius:32px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.isl{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:70px;height:20px;border-radius:99px;background:#16191F;z-index:9}
+.sbar{height:38px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:6px 20px 0;font-size:12px;font-weight:700}
+.sbar .ico{display:flex;gap:4px;align-items:center}
+.sbar .ico i{display:block;width:16px;height:9px;border-radius:2.5px;border:1.5px solid currentColor;opacity:.85}
 
 /* ① 카톡 */
-.kt{background:#B6C9DA}
-.kt .bar{background:#B6C9DA;gap:6px}
-.kt .msgs{flex:1;padding:8px 10px;display:flex;flex-direction:column;gap:8px;font-size:13px}
+.kt{background:#BACEE0}
+.kt .hd{flex:none;display:flex;align-items:center;gap:8px;padding:4px 12px 8px;font-size:14.5px;font-weight:700;color:#1D232B}
+.kt .hd span{flex:1}
+.kt .msgs{flex:1;padding:4px 10px;display:flex;flex-direction:column;gap:7px;font-size:13px;overflow:hidden}
+.day{align-self:center;font-size:10.5px;color:#fff;background:rgba(0,0,0,.14);padding:3px 10px;border-radius:99px;margin-bottom:2px}
 .who{display:flex;gap:7px;align-items:flex-start}
-.av{width:30px;height:30px;border-radius:11px;background:#FFD7C9;display:grid;place-items:center;font-size:16px;flex:none}
-.nm{font-size:11px;color:#4A5563;margin-bottom:3px}
-.bub{background:#fff;border-radius:4px 14px 14px 14px;padding:7px 10px;max-width:160px}
-.me{align-self:flex-end;background:var(--kakao);border-radius:14px 4px 14px 14px;padding:7px 10px;max-width:150px}
-.link{display:block;text-align:left;background:#fff;border-radius:4px 14px 14px 14px;overflow:hidden;width:165px;position:relative}
-.link .th{height:62px;background:linear-gradient(135deg,#FF8A8A,#FF4D4D);display:grid;place-items:center;color:#fff;font-size:26px}
-.link .tx{padding:7px 9px;font-size:12px;line-height:1.35}
-.link .tx b{display:block;font-size:12.5px}
-.link .tx span{color:#8A93A0;font-size:11px}
-.tapme{position:absolute;right:-6px;bottom:-10px;background:var(--coral);color:#fff;font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:99px;box-shadow:0 4px 10px rgba(255,122,89,.4);animation:bob 1.2s ease-in-out infinite}
+.pf{width:34px;height:34px;border-radius:13px;flex:none;display:grid;place-items:center;font-size:17px;background:linear-gradient(135deg,#FFD9C7,#FFB99D)}
+.nm{font-size:11px;color:#3E4955;margin-bottom:3px}
+.bub{background:#fff;border-radius:4px 14px 14px 14px;padding:7px 10px;max-width:170px;line-height:1.4}
+.mine{align-self:flex-end;display:flex;align-items:flex-end;gap:4px}
+.mine small{font-size:9.5px;color:#556270;line-height:1.2;text-align:right}
+.mine small i{display:block;font-style:normal;color:#D9A400;font-weight:700}
+.mine div{background:var(--kakao);border-radius:14px 4px 14px 14px;padding:7px 10px;max-width:150px;line-height:1.4}
+.lk{position:relative;display:block;text-align:left;background:#fff;border-radius:4px 14px 14px 14px;width:174px}
+.lk .th{position:relative;height:92px;border-radius:4px 14px 0 0;overflow:hidden;background:linear-gradient(135deg,#FFB38A 0%,#FF6F61 55%,#D9467A 100%);display:grid;place-items:center}
+.lk .th em{position:absolute;left:10px;bottom:6px;font-style:normal;font-size:28px}
+.lk .th .pl{width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.45);display:grid;place-items:center}
+.lk .tx{padding:8px 10px 9px;font-size:12px;line-height:1.35}
+.lk .tx b{display:block;font-size:12.5px;font-weight:700}
+.lk .tx span{color:#8A93A0;font-size:10.5px}
+.ring{position:absolute;inset:-5px;border-radius:9px 18px 18px 18px;border:2.5px solid var(--coral);animation:ring 1.6s ease-out infinite;pointer-events:none}
+@keyframes ring{0%{opacity:1;transform:scale(.98)}100%{opacity:0;transform:scale(1.07)}}
+.tapme{position:absolute;right:-10px;top:58px;background:var(--coral);color:#fff;font-size:11.5px;font-weight:800;padding:5px 10px;border-radius:99px;box-shadow:0 6px 14px rgba(255,122,89,.45);animation:bob 1.2s ease-in-out infinite;white-space:nowrap}
 @keyframes bob{50%{transform:translateY(-4px)}}
-.kt .inp{height:44px;flex:none;background:#fff;display:flex;align-items:center;padding:0 12px;color:#B0B6BF;font-size:12px}
+.kt .inp{flex:none;height:46px;background:#fff;display:flex;align-items:center;gap:8px;padding:0 10px;color:#B0B6BF;font-size:12px}
+.kt .inp span{flex:1;background:#F3F4F6;border-radius:99px;padding:7px 12px}
 
-/* 폰 위에 뜨는 막힘 화면 */
-.over{position:absolute;inset:0;background:rgba(251,246,238,.97);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:4}
-.over.on{display:flex;animation:pop .3s ease}
-@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
-.over .big{font-size:46px}
-.over b{font-size:17px;margin-top:6px}
-.over p{font-size:13px;color:var(--sub);margin:6px 0 16px}
-.over button{background:var(--blue);color:#fff;font-weight:800;font-size:14px;padding:9px 22px;border-radius:99px}
+/* 화면 위에 덮는 것들 */
+.lay{position:absolute;inset:0;z-index:6;display:none;flex-direction:column}
+.lay.on{display:flex;animation:fade .28s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.load{position:absolute;left:0;top:0;height:3px;width:0;background:var(--blue);z-index:8}
+.load.go{animation:ld .7s ease forwards}
+@keyframes ld{to{width:100%}}
 
-.result{display:none;margin-top:18px;background:var(--greenS);color:#11603F;border-radius:16px;padding:13px 15px;font-size:14.5px;font-weight:600}
-.result.on{display:block;animation:pop .3s ease}
+.block{background:linear-gradient(170deg,#F2F6FF 0%,#FFFFFF 55%);align-items:center;justify-content:center;text-align:center;padding:28px 22px}
+.shield{width:88px;height:88px;border-radius:28px;background:linear-gradient(150deg,#5B84F7,#3D6BF0);display:grid;place-items:center;box-shadow:0 14px 26px rgba(61,107,240,.35);animation:pop .45s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.block b{margin-top:18px;font-size:18px;line-height:1.38;font-weight:800;letter-spacing:-.4px}
+.block p{margin:8px 0 20px;font-size:13px;color:var(--sub)}
+.block button{background:var(--blue);color:#fff;font-weight:700;font-size:14px;padding:11px 22px;border-radius:14px}
+
+.shorts{background:#000;color:#fff}
+.vid{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-start;padding-top:96px;font-size:78px;transition:background .5s}
+.vid.v0{background:radial-gradient(circle at 50% 40%,#FF9A6B,#7A1F3D 75%)}
+.vid.v1{background:radial-gradient(circle at 50% 40%,#7ED3FF,#1E3A7A 75%)}
+.vid.v2{background:radial-gradient(circle at 50% 40%,#B8F28A,#22553A 75%)}
+.vid.v3{background:radial-gradient(circle at 50% 40%,#E9A2FF,#4B1E7A 75%)}
+.vid span{animation:wob 1.6s ease-in-out infinite}
+@keyframes wob{50%{transform:scale(1.08) rotate(-4deg)}}
+.sh-top{position:relative;z-index:2;padding:46px 14px 0;font-size:14px;font-weight:800}
+.sh-side{position:absolute;right:10px;bottom:150px;z-index:2;display:flex;flex-direction:column;gap:14px;align-items:center;font-size:10px;font-weight:700}
+.sh-side i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.18);font-style:normal;font-size:16px;margin-bottom:2px}
+.sh-cap{position:absolute;left:12px;right:56px;bottom:146px;z-index:2;font-size:12px;line-height:1.4;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.sh-cap b{display:block;font-size:12.5px}
+.swipe{position:absolute;left:50%;bottom:214px;transform:translateX(-50%);z-index:2;font-size:11px;font-weight:700;opacity:.85;animation:up 1.6s ease-in-out infinite}
+@keyframes up{0%{transform:translate(-50%,10px);opacity:0}40%{opacity:.9}100%{transform:translate(-50%,-14px);opacity:0}}
+.sh-note{position:absolute;left:10px;right:10px;bottom:12px;z-index:3;background:#fff;color:var(--ink);border-radius:18px;padding:12px;text-align:center;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.sh-note b{display:block;font-size:13.5px;font-weight:800}
+.sh-note span{display:block;font-size:12px;color:var(--sub);margin:3px 0 9px}
+.sh-note button{width:100%;background:var(--blue);color:#fff;font-weight:700;font-size:13px;padding:9px 0;border-radius:11px}
+
+.result{display:none;margin-top:20px;background:var(--greenS);border-radius:18px;padding:15px 16px;font-size:14.5px;color:#0E5C3D;line-height:1.55}
+.result.on{display:block;animation:pop2 .35s ease}
+@keyframes pop2{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .result b{font-weight:800}
+.result .cmp{margin-top:11px;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:44px;border-radius:12px;background:#fff;color:var(--ink);font-weight:700;font-size:14px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
 
 /* ② 앱 */
-.home{background:linear-gradient(170deg,#DCE7FF,#FFF1DE)}
-.home .bar{color:#3A4250}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 6px;padding:14px 12px 0}
-.app{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#2B3340}
-.ic{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;font-size:24px;box-shadow:0 3px 8px rgba(0,0,0,.08);transition:transform .15s}
-.app:active .ic{transform:scale(.92)}
-.app.sel .ic{outline:3px solid var(--blue);outline-offset:2px}
-.tip{position:absolute;left:10px;right:10px;bottom:12px;background:#fff;border-radius:16px;padding:11px 12px;box-shadow:0 6px 18px rgba(0,0,0,.12);font-size:12.5px;line-height:1.45;z-index:3}
-.tip .ok{color:var(--green);font-weight:800}
-.tip .no{color:#C2410C;font-weight:800;display:block;margin-top:3px}
-.tip.idle{color:var(--sub);text-align:center;font-weight:700}
+.home{background:linear-gradient(165deg,#DCE6FF 0%,#EEE7FF 45%,#FFEEDD 100%)}
+.home .sbar{color:#2B3340}
+.wid{margin:6px 14px 0;background:rgba(255,255,255,.55);border-radius:18px;padding:10px 12px;backdrop-filter:blur(6px)}
+.wid b{display:block;font-size:22px;font-weight:800;letter-spacing:-.5px;color:#2B3340;line-height:1.1}
+.wid small{font-size:11px;color:#5B6676;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 4px;padding:16px 12px 0}
+.app{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;font-weight:600;color:#2B3340}
+.ic{width:54px;height:54px;border-radius:17px;display:grid;place-items:center;box-shadow:0 4px 10px rgba(30,40,70,.12);transition:transform .15s}
+.app:active .ic{transform:scale(.9)}
+.app.sel .ic{box-shadow:0 0 0 3px #fff,0 0 0 5.5px var(--blue)}
+.app.seen::after{content:"✓";position:absolute;margin:-6px 0 0 44px;width:16px;height:16px;border-radius:50%;background:var(--green);color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center}
+.app{position:relative}
+.hint2{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:rgba(25,31,40,.86);color:#fff;font-size:12.5px;font-weight:700;padding:8px 14px;border-radius:99px;white-space:nowrap;animation:bob 1.2s ease-in-out infinite;z-index:3}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:5;background:#fff;border-radius:24px 24px 0 0;padding:8px 14px 16px;box-shadow:0 -10px 30px rgba(20,30,60,.16);transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.sheet.on{transform:none}
+.sheet .grab{width:36px;height:4px;border-radius:99px;background:#DADDE2;margin:0 auto 10px}
+.sheet .h{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.sheet .h .ic{width:34px;height:34px;border-radius:11px;box-shadow:none}
+.sheet .h b{font-size:15px;font-weight:800}
+.sheet .h small{margin-left:auto;font-size:11px;font-weight:700;color:var(--green);background:var(--greenS);padding:3px 8px;border-radius:99px}
+.ln{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.45;padding:8px 10px;border-radius:12px}
+.ln + .ln{margin-top:6px}
+.ln.y{background:var(--greenS);color:#0E5C3D}
+.ln.n{background:#F4F5F7;color:#4E5968}
+.ln i{font-style:normal;font-weight:800;flex:none}
+.ln.n i{color:var(--red)}
+.cnt{margin-top:14px;text-align:center;font-size:13.5px;color:var(--mute);font-weight:600}
+.cnt b{color:var(--green)}
 
-/* ③ 부모님 폰 */
-.par{background:#F6F8FC}
-.par .bar{justify-content:space-between}
-.pbody{padding:6px 12px;display:flex;flex-direction:column;gap:10px}
-.kid{background:#fff;border-radius:16px;padding:12px;display:flex;align-items:center;gap:10px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
-.kid .av{background:#DCEBFF}
-.kid small{display:block;color:var(--mute);font-size:11px}
-.kid b{font-size:14px}
-.box{background:#fff;border-radius:16px;padding:12px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
-.box .t{font-size:12.5px;font-weight:800;margin-bottom:8px}
-.chips{display:flex;gap:6px}
-.chip{flex:1;font-size:12.5px;font-weight:800;padding:8px 0;border-radius:11px;background:#F0F2F6;color:#4A5563}
+/* ③ 부모님 ↔ 아이 */
+.duo{position:relative;width:300px;height:452px;margin:22px auto 0}
+.duo .phone{position:absolute;left:0;top:0;margin:0;width:198px;height:440px;border-radius:34px;padding:8px}
+.duo .phone .screen{border-radius:27px}
+.duo .kidp{position:absolute;right:0;bottom:14px;width:116px;height:222px;border-radius:26px;padding:6px;background:#16191F;box-shadow:0 0 0 4px var(--card),0 18px 34px -8px rgba(25,31,40,.4);z-index:4}
+.kidp .screen{border-radius:21px}
+.kidp .isl{top:6px;width:36px;height:10px}
+.kidlbl{position:absolute;right:30px;bottom:248px;z-index:4;font-size:12px;font-weight:700;color:var(--sub);display:flex;align-items:center;gap:5px}
+.kidlbl i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(20,160,107,.18)}
+.par{background:#F5F7FB}
+.par .sbar{color:#2B3340}
+.ph{padding:2px 14px 8px;font-size:15px;font-weight:800;letter-spacing:-.3px}
+.pbody{padding:0 10px;display:flex;flex-direction:column;gap:8px}
+.kidc{background:#fff;border-radius:16px;padding:11px;display:flex;align-items:center;gap:10px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.gauge{width:44px;height:44px;flex:none;position:relative}
+.gauge svg{transform:rotate(-90deg)}
+.gauge circle{fill:none;stroke-width:5}
+.gauge .bg{stroke:#ECEFF3} .gauge .fg{stroke:var(--blue);stroke-linecap:round;transition:stroke-dashoffset .6s ease,stroke .3s}
+.gauge span{position:absolute;inset:0;display:grid;place-items:center;font-size:16px}
+.kidc small{display:block;color:var(--mute);font-size:10.5px;font-weight:600}
+.kidc b{font-size:13px;font-weight:800;line-height:1.3}
+.box{background:#fff;border-radius:16px;padding:11px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.box .t{font-size:12px;font-weight:800;margin-bottom:8px}
+.chips{display:flex;gap:5px}
+.chip{flex:1;font-size:12px;font-weight:700;padding:8px 0;border-radius:10px;background:#F0F2F6;color:#4E5968;transition:all .15s}
 .chip.on{background:var(--blue);color:#fff}
-.row{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:700}
-.row small{display:block;font-weight:600;color:var(--mute);font-size:11px}
-.sw{width:44px;height:26px;border-radius:99px;background:#D5DAE2;position:relative;transition:background .2s;flex:none}
-.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:800}
+.row small{display:block;font-weight:600;color:var(--mute);font-size:10.5px}
+.sw{width:42px;height:25px;border-radius:99px;background:#D5DAE2;position:relative;transition:background .2s;flex:none}
+.sw::after{content:"";position:absolute;top:2.5px;left:2.5px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
 .sw.on{background:var(--green)}
-.sw.on::after{left:21px}
-.sent{font-size:11.5px;font-weight:800;color:var(--green);text-align:center;min-height:18px}
+.sw.on::after{left:19.5px}
+.lockb{margin-top:2px;width:100%;height:42px;border-radius:13px;background:var(--ink);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;transition:background .2s}
+.lockb.on{background:var(--warm);color:#3A2600}
+/* 아이 폰 */
+.kh{background:linear-gradient(165deg,#DCE6FF,#FFEEDD)}
+.kh .mg{display:grid;grid-template-columns:repeat(3,1fr);gap:9px 2px;padding:30px 8px 0}
+.kh .mg i{width:24px;height:24px;border-radius:8px;margin:0 auto;display:block}
+.kt2{position:absolute;left:6px;right:6px;top:22px;z-index:6;background:#fff;border-radius:11px;padding:6px 8px;font-size:9.5px;font-weight:700;line-height:1.35;box-shadow:0 6px 14px rgba(0,0,0,.15);opacity:0;transform:translateY(-12px);transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.kt2.on{transform:none;opacity:1}
+.kt2 small{display:block;color:var(--mute);font-size:8.5px;font-weight:600}
+.klock{position:absolute;inset:0;z-index:5;background:linear-gradient(170deg,#25305A,#141A30);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px}
+.klock.on{display:flex;animation:fade .3s ease}
+.klock .m{font-size:30px}
+.klock b{font-size:11.5px;margin-top:6px;line-height:1.35}
+.klock small{font-size:9px;opacity:.7;margin-top:3px}
+.flash{animation:flash .6s ease}
+@keyframes flash{30%{box-shadow:0 0 0 4px var(--card),0 0 0 9px rgba(61,107,240,.45),0 18px 34px -8px rgba(25,31,40,.4)}}
+.cap{margin-top:16px;text-align:center;font-size:13.5px;color:var(--sub)}
+.cap b{color:var(--ink)}
 
 /* 든든한 점 */
-.plus{margin:26px 16px 0}
-.plus h2{font-size:21px;font-weight:800;margin:0 6px 12px}
-.pl{background:#fff;border-radius:20px;box-shadow:var(--sh);padding:16px;display:flex;gap:13px;align-items:flex-start;margin-bottom:10px}
-.pl .e{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;flex:none}
-.pl b{display:block;font-size:16px;font-weight:800}
-.pl span{font-size:14px;color:var(--sub)}
+.plus{margin:34px 16px 0}
+.sect{margin:0 6px 14px;font-size:23px;font-weight:800;letter-spacing:-.6px;line-height:1.36}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pl{background:#fff;border-radius:22px;box-shadow:var(--sh);padding:18px 15px}
+.pl .e{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;margin-bottom:12px}
+.pl b{display:block;font-size:15.5px;font-weight:800;line-height:1.35;letter-spacing:-.3px}
+.pl span{display:block;margin-top:5px;font-size:13px;color:var(--sub);line-height:1.5}
+
+/* 시작 순서 */
+.how{margin:34px 16px 0;background:#fff;border-radius:28px;box-shadow:var(--sh);padding:24px 20px}
+.how .sect{margin:0 0 16px}
+.tl{position:relative;display:flex;flex-direction:column;gap:18px}
+.tl::before{content:"";position:absolute;left:15px;top:10px;bottom:10px;width:2px;background:repeating-linear-gradient(to bottom,#DDE3EE 0 5px,transparent 5px 10px)}
+.tl div{position:relative;display:flex;gap:12px;align-items:flex-start}
+.tl b.n{position:relative;z-index:1;flex:none;width:32px;height:32px;border-radius:11px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:800}
+.tl strong{display:block;font-size:15.5px;font-weight:800;margin-top:4px}
+.tl span{display:block;font-size:13.5px;color:var(--sub);margin-top:2px}
 
 /* 상담 */
-.ask{margin:26px 16px 0;background:linear-gradient(150deg,#3D6BF0,#5B84F7);color:#fff;border-radius:24px;padding:24px 20px;text-align:center;box-shadow:0 12px 28px rgba(61,107,240,.25)}
-.ask h2{margin:0;font-size:21px;font-weight:800;line-height:1.4}
-.ask p{margin:8px 0 18px;font-size:14.5px;opacity:.92}
+.ask{margin:34px 16px 0;background:linear-gradient(155deg,#4A78F5 0%,#3D6BF0 45%,#2F56D6 100%);color:#fff;border-radius:28px;padding:30px 22px 24px;text-align:center;box-shadow:0 18px 36px -10px rgba(61,107,240,.5);position:relative;overflow:hidden}
+.ask::before{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.09)}
+.ask h2{position:relative;margin:0;font-size:24px;font-weight:800;line-height:1.38;letter-spacing:-.6px}
+.ask p{position:relative;margin:10px 0 20px;font-size:15px;opacity:.9}
 .btns{display:flex;gap:8px}
-.btns a{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:52px;border-radius:16px;font-weight:800;font-size:15.5px}
-.b-kakao{background:var(--kakao);color:#3A1D1D}
+.btns a{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;height:54px;border-radius:16px;font-weight:700;font-size:15.5px}
+.b-kakao{background:var(--kakao);color:#2A1B1B}
 .b-tel{background:#fff;color:var(--blue)}
-.ask .store{margin-top:16px;font-size:12.5px;opacity:.9;line-height:1.6}
+.ask .store{position:relative;margin-top:18px;font-size:13px;opacity:.88;line-height:1.65}
 
 /* 아래 고정 단추 */
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;pointer-events:none}
-.dock .in{max-width:480px;margin:0 auto;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 70%,rgba(251,246,238,0));pointer-events:auto}
-.dock .btns a{height:50px;box-shadow:0 6px 16px rgba(0,0,0,.08)}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;pointer-events:none;transition:transform .3s ease,opacity .3s}
+.dock.hide{transform:translateY(110%);opacity:0}
+.dock .in{max-width:480px;margin:0 auto;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 72%,rgba(250,247,242,0));pointer-events:auto}
+.dock .btns a{height:52px;box-shadow:0 8px 18px rgba(0,0,0,.1)}
 .dock .b-tel{border:1.5px solid #D9E2FB}
 
-.foot{margin:30px 22px 0;font-size:11.5px;color:var(--mute);line-height:1.7}
+.foot{margin:34px 22px 0;font-size:11.5px;color:var(--mute);line-height:1.75}
 .foot a{text-decoration:underline}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v13M6 12.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.8l7.5 3v5.6c0 4.6-3.1 8.6-7.5 9.8-4.4-1.2-7.5-5.2-7.5-9.8V5.8z" fill="#fff"/><path d="M8.4 12.2l2.5 2.5 4.8-5" fill="none" stroke="#3D6BF0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z" fill="#fff"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="3" fill="currentColor"/><path d="M8.2 10.5V8a3.8 3.8 0 017.6 0v2.5" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10.5 18.2h3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a4.3 4.3 0 00-5.6 5.6l-5.4 5.4a1.9 1.9 0 002.7 2.7l5.4-5.4a4.3 4.3 0 005.6-5.6l-2.6 2.6-2.4-.3-.3-2.4z" fill="currentColor"/></symbol>
+  <symbol id="i-sync" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 01-13 5.1M4.5 12a7.5 7.5 0 0113-5.1" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><path d="M17.8 3.6v3.6h-3.6M6.2 20.4v-3.6h3.6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M12 4C7 4 3 7.1 3 11c0 2.5 1.7 4.7 4.2 5.9L6.4 20.2l3.9-2.4c.6.1 1.1.1 1.7.1 5 0 9-3.1 9-6.9S17 4 12 4z" fill="currentColor"/></symbol>
+  <symbol id="i-call" viewBox="0 0 24 24"><path d="M6.6 3.5l2.6-.4 1.6 4-1.9 1.4a11 11 0 006.6 6.6l1.4-1.9 4 1.6-.4 2.6c-.2 1.2-1.2 2-2.4 2C10.4 19.4 4.6 13.6 4.6 5.9c0-1.2.8-2.2 2-2.4z" fill="currentColor"/></symbol>
+</svg>
+
 <div class="page">
 
   <div class="top">
@@ -161,133 +315,214 @@ a{color:inherit;text-decoration:none}
   </div>
 
   <section class="hero">
-    <h1>필요한 앱은 쓰고,<br><em>인터넷은 막아요.</em></h1>
-    <p>카톡 · 토스 · 하이클래스는 그대로 쓰면서,<br>그 앱 안에서 열리는 인터넷 · 유튜브 길은 닫아 둬요.</p>
-    <span class="hint">👇 아래 폰 화면을 직접 눌러 보세요</span>
+    <span class="eyebrow ani"><i></i>공부하는 폰, 이렇게 달라요</span>
+    <h1 class="ani" style="animation-delay:.06s">필요한 앱은 쓰고,<br><span>인터넷은 막아요.</span></h1>
+    <p class="ani" style="animation-delay:.12s">카톡 · 토스 · 하이클래스는 평소처럼 써요.<br>그 앱 <b>안에서</b> 몰래 열리는 인터넷 · 유튜브 길만 닫아 둬요.</p>
+
+    <div class="vs ani" style="animation-delay:.2s">
+      <div class="col ok">
+        <b><svg width="16" height="16"><use href="#i-check"/></svg>그대로 써요</b>
+        <ul><li>카카오톡</li><li>토스 · 용돈</li><li>하이클래스</li><li>네이버사전 · 지도</li></ul>
+      </div>
+      <div class="col no">
+        <b><svg width="16" height="16"><use href="#i-x"/></svg>막아 둬요</b>
+        <ul><li>카톡 속 링크</li><li>앱 속 인터넷</li><li>유튜브 링크</li><li>몰래 깐 브라우저</li></ul>
+      </div>
+    </div>
+
+    <a class="go ani" style="animation-delay:.28s" href="#s1">직접 눌러서 확인해 보세요 <svg width="18" height="18"><use href="#i-down"/></svg></a>
   </section>
 
+  <nav class="steps rv" aria-label="체험 순서">
+    <a href="#s1" id="st1"><b>1</b>카톡 속<br>링크</a>
+    <a href="#s2" id="st2"><b>2</b>필요한<br>앱</a>
+    <a href="#s3" id="st3"><b>3</b>부모님<br>폰</a>
+  </nav>
+
   <!-- ① 카톡 링크 -->
-  <section class="card">
-    <span class="step">체험 1</span>
+  <section class="card rv" id="s1">
+    <span class="step">체험 1 / 3</span>
     <h2>카톡은 그대로,<br>카톡 속 링크는 막혀요</h2>
     <p class="lead">친구가 보낸 영상 링크를 눌러 보세요.</p>
 
+    <div class="seg" role="tablist">
+      <button type="button" class="g on" id="mG">🛡️ 시내모바일 공신폰</button>
+      <button type="button" id="mN">일반 스마트폰</button>
+    </div>
+
     <div class="phone">
       <div class="screen kt">
-        <div class="notch"></div>
-        <div class="bar">‹ &nbsp;민지</div>
+        <div class="isl"></div>
+        <div class="load" id="ktLoad"></div>
+        <div class="sbar"><span>9:41</span><span class="ico"><i></i></span></div>
+        <div class="hd"><span>‹ &nbsp;민지</span>⌕ &nbsp;☰</div>
         <div class="msgs">
+          <span class="day">오늘</span>
           <div class="who">
-            <div class="av">🐰</div>
+            <div class="pf">🐰</div>
             <div>
               <div class="nm">민지</div>
-              <div class="bub">이거 완전 웃김 ㅋㅋㅋ 봐봐</div>
+              <div class="bub">야 이거 봐봐 ㅋㅋㅋ<br>완전 웃김</div>
             </div>
           </div>
           <div class="who">
-            <div class="av" style="visibility:hidden"></div>
-            <button class="link" id="ktLink" type="button">
-              <div class="th">▶</div>
-              <div class="tx"><b>웃긴 고양이 모음.zip 😹</b><span>youtube.com/shorts/…</span></div>
-              <span class="tapme">눌러 보세요 👆</span>
+            <div class="pf" style="visibility:hidden"></div>
+            <button class="lk" id="ktLink" type="button" aria-label="친구가 보낸 영상 링크 누르기">
+              <div class="th"><div class="pl"><svg width="22" height="22"><use href="#i-play"/></svg></div><em>😹</em></div>
+              <div class="tx"><b>웃긴 고양이 모음.zip</b><span>youtube.com/shorts/…</span></div>
+              <span class="ring" id="ktRing"></span>
+              <span class="tapme" id="ktTap">눌러 보세요 👆</span>
             </button>
           </div>
-          <div class="me">숙제 다 하고 볼게!</div>
+          <div class="mine"><small><i>1</i>오후 4:12</small><div>숙제 다 하고 볼게!</div></div>
         </div>
-        <div class="inp">메시지 입력</div>
+        <div class="inp">＋<span>메시지 입력</span>#</div>
 
-        <div class="over" id="ktOver">
-          <div class="big">🙅‍♀️</div>
-          <b>여기선 인터넷이<br>안 열려요</b>
-          <p>카톡 대화는 그대로 할 수 있어요</p>
-          <button type="button" id="ktOk">확인</button>
+        <!-- 공신폰 : 막힘 -->
+        <div class="lay block" id="ktBlock">
+          <div class="shield"><svg width="46" height="46"><use href="#i-shield"/></svg></div>
+          <b>여기선 인터넷이<br>열리지 않아요</b>
+          <p>카톡 대화는 그대로 할 수 있어요 🙂</p>
+          <button type="button" id="ktBack">카톡으로 돌아가기</button>
+        </div>
+
+        <!-- 일반폰 : 숏폼이 열림 -->
+        <div class="lay shorts" id="ktShorts">
+          <div class="vid v0" id="vid"><span id="vidE">😹</span></div>
+          <div class="sh-top">숏폼 영상</div>
+          <div class="sh-side"><div><i>♥</i>12만</div><div><i>💬</i>3,402</div><div><i>↗</i>공유</div></div>
+          <div class="sh-cap" id="vidC"><b>@funny_cats</b>웃긴 고양이 모음 😹 끝까지 보세요</div>
+          <div class="swipe">⌃ 다음 영상</div>
+          <div class="sh-note">
+            <b>일반 폰은 끝없이 넘어가요 😵</b>
+            <span>숙제는 어느새 잊어버리게 돼요</span>
+            <button type="button" id="ktToG">🛡️ 공신폰으로 다시 눌러 보기</button>
+          </div>
         </div>
       </div>
     </div>
 
-    <div class="result" id="ktRes">✅ 막혔죠? 카톡 안의 <b>링크 · 광고</b>로 인터넷이 열리는 길까지 막아 둬요. 친구들과 채팅 · 단톡방은 평소처럼 써요.</div>
+    <div class="result" id="ktRes">
+      <b>✅ 막혔죠?</b> 카톡 안의 <b>링크 · 광고</b>로 인터넷이 열리는 길까지 닫아 둬요. 친구들과 채팅 · 단톡방은 평소처럼 써요.
+      <button class="cmp" type="button" id="ktCmp">일반 폰이었다면? 비교해 보기 →</button>
+    </div>
   </section>
 
   <!-- ② 필요한 앱 -->
-  <section class="card">
-    <span class="step">체험 2</span>
+  <section class="card rv" id="s2">
+    <span class="step">체험 2 / 3</span>
     <h2>학교 · 생활에 필요한 앱은<br>그대로 써요</h2>
-    <p class="lead">앱을 하나 눌러 보세요.</p>
+    <p class="lead">앱을 하나씩 눌러 보세요. 무엇을 쓰고, 무엇을 막는지 보여 드려요.</p>
 
     <div class="phone">
       <div class="screen home">
-        <div class="notch"></div>
-        <div class="bar">9:41</div>
+        <div class="isl"></div>
+        <div class="sbar"><span>9:41</span><span class="ico"><i></i></span></div>
+        <div class="wid"><b>오후 4:12</b><small>11월 30일 · 오늘도 화이팅 💪</small></div>
         <div class="grid" id="apps">
-          <button class="app" type="button" data-a="0"><span class="ic" style="background:#FEE500">💬</span>카카오톡</button>
-          <button class="app" type="button" data-a="1"><span class="ic" style="background:#0064FF;color:#fff">💸</span>토스</button>
-          <button class="app" type="button" data-a="2"><span class="ic" style="background:#2DB36F;color:#fff">🏫</span>하이클래스</button>
-          <button class="app" type="button" data-a="3"><span class="ic" style="background:#03C75A;color:#fff">📖</span>네이버사전</button>
-          <button class="app" type="button" data-a="4"><span class="ic" style="background:#fff">🗺️</span>네이버지도</button>
-          <button class="app" type="button" data-a="5"><span class="ic" style="background:#fff">📞</span>전화</button>
+          <button class="app" type="button" data-a="0"><span class="ic" style="background:#FEE500;color:#3A1D1D"><svg width="28" height="28"><use href="#i-chat"/></svg></span>카카오톡</button>
+          <button class="app" type="button" data-a="1"><span class="ic" style="background:#2F6BFF;color:#fff;font-size:24px;font-weight:800">₩</span>토스</button>
+          <button class="app" type="button" data-a="2"><span class="ic" style="background:#22B573;color:#fff;font-size:24px">🔔</span>하이클래스</button>
+          <button class="app" type="button" data-a="3"><span class="ic" style="background:#03C75A;color:#fff;font-size:17px;font-weight:800">A가</span>네이버사전</button>
+          <button class="app" type="button" data-a="4"><span class="ic" style="background:#fff;font-size:25px">📍</span>네이버지도</button>
+          <button class="app" type="button" data-a="5"><span class="ic" style="background:#34C759;color:#fff"><svg width="26" height="26"><use href="#i-call"/></svg></span>전화</button>
         </div>
-        <div class="tip idle" id="appTip">👆 앱을 눌러 보세요</div>
+        <div class="hint2" id="appHint">👆 앱을 눌러 보세요</div>
+        <div class="sheet" id="sheet">
+          <div class="grab"></div>
+          <div class="h"><span class="ic" id="shIc"></span><b id="shNm"></b><small>그대로 써요</small></div>
+          <div class="ln y"><i>✓</i><span id="shY"></span></div>
+          <div class="ln n" id="shNrow"><i>✕</i><span id="shN"></span></div>
+        </div>
       </div>
     </div>
+    <div class="cnt" id="appCnt">6개 앱 중 <b>0</b>개 눌러 봤어요</div>
   </section>
 
-  <!-- ③ 부모님 폰 -->
-  <section class="card">
-    <span class="step">체험 3</span>
-    <h2>부모님 폰으로<br>시간을 바로 정해요</h2>
+  <!-- ③ 부모님 → 아이 -->
+  <section class="card rv" id="s3">
+    <span class="step">체험 3 / 3</span>
+    <h2>부모님 폰에서 누르면<br>아이 폰에 바로 반영돼요</h2>
     <p class="lead">앱 설치 없이 링크 하나로 열려요. 눌러서 바꿔 보세요.</p>
 
-    <div class="phone">
-      <div class="screen par">
-        <div class="notch"></div>
-        <div class="bar"><span>👨‍👩‍👧 부모님 화면</span></div>
-        <div class="pbody">
-          <div class="kid">
-            <div class="av">🧒</div>
-            <div><small>우리 아이 폰</small><b id="kidLeft">오늘 2시간 쓸 수 있어요</b></div>
-          </div>
-          <div class="box">
-            <div class="t">⏰ 하루 사용시간</div>
-            <div class="chips" id="chips">
-              <button class="chip" type="button" data-h="1">1시간</button>
-              <button class="chip on" type="button" data-h="2">2시간</button>
-              <button class="chip" type="button" data-h="3">3시간</button>
+    <div class="duo">
+      <div class="phone">
+        <div class="screen par">
+          <div class="isl"></div>
+          <div class="sbar"><span>9:41</span><span class="ico"><i></i></span></div>
+          <div class="ph">👨‍👩‍👧 우리 아이 관리</div>
+          <div class="pbody">
+            <div class="kidc">
+              <div class="gauge">
+                <svg width="44" height="44" viewBox="0 0 44 44"><circle class="bg" cx="22" cy="22" r="18"/><circle class="fg" id="gFg" cx="22" cy="22" r="18" stroke-dasharray="113.1" stroke-dashoffset="56.5"/></svg>
+                <span id="gEm">🧒</span>
+              </div>
+              <div><small>오늘 쓸 수 있는 시간</small><b id="kidLeft">하루 2시간</b></div>
             </div>
-          </div>
-          <div class="box">
-            <div class="row">
-              <div>🌙 잠자는 시간<small>밤 10시 ~ 아침 7시</small></div>
-              <button class="sw on" id="sleepSw" type="button" aria-label="잠자는 시간 켜고 끄기"></button>
+            <div class="box">
+              <div class="t">⏰ 하루 사용시간</div>
+              <div class="chips" id="chips">
+                <button class="chip" type="button" data-h="1">1시간</button>
+                <button class="chip on" type="button" data-h="2">2시간</button>
+                <button class="chip" type="button" data-h="3">3시간</button>
+              </div>
             </div>
-          </div>
-          <div class="box">
-            <div class="row">
-              <div>⏸ 지금 바로 잠그기<small>버튼 하나로 잠깐 쉬게 해요</small></div>
-              <button class="sw" id="studySw" type="button" aria-label="지금 잠그기 켜고 끄기"></button>
+            <div class="box">
+              <div class="row">
+                <div>🌙 잠자는 시간<small>밤 10시 ~ 아침 7시</small></div>
+                <button class="sw on" id="sleepSw" type="button" aria-label="잠자는 시간 켜고 끄기"></button>
+              </div>
             </div>
+            <button class="lockb" id="lockB" type="button"><svg width="15" height="15"><use href="#i-lock"/></svg><span>지금 바로 쉬게 하기</span></button>
           </div>
-          <div class="sent" id="sent"></div>
+        </div>
+      </div>
+
+      <span class="kidlbl"><i></i>아이 폰</span>
+      <div class="kidp" id="kidP">
+        <div class="screen kh">
+          <div class="isl"></div>
+          <div class="kt2" id="kToast"><small>공신폰 알림</small><span id="kToastT"></span></div>
+          <div class="mg">
+            <i style="background:#FEE500"></i><i style="background:#2F6BFF"></i><i style="background:#22B573"></i>
+            <i style="background:#03C75A"></i><i style="background:#fff"></i><i style="background:#34C759"></i>
+            <i style="background:#FF9F43"></i><i style="background:#A78BFA"></i><i style="background:#F472B6"></i>
+          </div>
+          <div class="klock" id="kLock"><div class="m">🌙</div><b>잠깐 쉬는<br>시간이에요</b><small>부모님이 쉬게 했어요</small></div>
         </div>
       </div>
     </div>
+    <p class="cap" id="cap">왼쪽 <b>부모님 화면</b>을 눌러 보세요 👆</p>
   </section>
 
   <!-- 든든한 점 -->
   <section class="plus">
-    <h2>그리고, 이런 점이 든든해요</h2>
-    <div class="pl"><div class="e" style="background:var(--coralS)">🔒</div><div><b>아이 혼자서는 못 풀어요</b><span>초기화에도 매장에서 잡아 드린 구글 계정 · 비밀번호가 필요해요.</span></div></div>
-    <div class="pl"><div class="e" style="background:var(--greenS)">📱</div><div><b>지금 쓰던 폰 그대로</b><span>사진 · 연락처 · 카톡 대화는 그대로 두고 세팅해 드려요. 되는 기종인지는 카톡으로 바로 알려 드려요.</span></div></div>
-    <div class="pl"><div class="e" style="background:var(--blueS)">🛠️</div><div><b>처음 한 번만 오시면 돼요</b><span>그다음엔 전화 · 카톡 한 통이면 원격으로 바로 잡아 드려요.</span></div></div>
-    <div class="pl"><div class="e" style="background:var(--warmS)">🔄</div><div><b>새 막기 기능은 자동 업데이트</b><span>아이들이 새 길을 찾으면 막는 기능이 알아서 들어가요.</span></div></div>
+    <h2 class="sect rv">그리고, 이런 점이<br>든든해요</h2>
+    <div class="pgrid">
+      <div class="pl rv"><div class="e" style="background:var(--coralS);color:var(--coral)"><svg width="22" height="22"><use href="#i-lock"/></svg></div><b>아이 혼자서는<br>못 풀어요</b><span>초기화해도 매장에서 잡아 드린 계정이 있어야 해요.</span></div>
+      <div class="pl rv"><div class="e" style="background:var(--greenS);color:var(--green)"><svg width="22" height="22"><use href="#i-phone"/></svg></div><b>지금 쓰던 폰<br>그대로</b><span>사진 · 연락처 · 카톡 대화는 그대로 두고 세팅해요.</span></div>
+      <div class="pl rv"><div class="e" style="background:var(--blueS);color:var(--blue)"><svg width="22" height="22"><use href="#i-tool"/></svg></div><b>처음 한 번만<br>오시면 돼요</b><span>그다음엔 전화 · 카톡 한 통이면 원격으로 잡아 드려요.</span></div>
+      <div class="pl rv"><div class="e" style="background:var(--warmS);color:var(--warm)"><svg width="22" height="22"><use href="#i-sync"/></svg></div><b>새 우회 길은<br>알아서 막혀요</b><span>막는 기능이 자동 업데이트로 계속 들어가요.</span></div>
+    </div>
+  </section>
+
+  <!-- 시작 순서 -->
+  <section class="how rv">
+    <h2 class="sect">시작은 이렇게<br>간단해요</h2>
+    <div class="tl">
+      <div><b class="n">1</b><p style="margin:0"><strong>카톡으로 물어보기</strong><span>쓰시는 폰으로 되는지 바로 알려 드려요.</span></p></div>
+      <div><b class="n">2</b><p style="margin:0"><strong>매장에서 한 번 세팅</strong><span>잠실 리센츠 상가에서 꼼꼼하게 맞춰 드려요.</span></p></div>
+      <div><b class="n">3</b><p style="margin:0"><strong>부모님 폰에 링크 하나</strong><span>앱 설치 없이 바로 시간을 정할 수 있어요.</span></p></div>
+    </div>
   </section>
 
   <!-- 상담 -->
-  <section class="ask">
+  <section class="ask rv" id="ask">
     <h2>궁금한 건 편하게<br>물어보세요 🙂</h2>
     <p>구매 안 하셔도 괜찮아요. 물어보기만 하셔도 돼요.</p>
     <div class="btns">
-      <a class="b-kakao" href="https://open.kakao.com/o/sNyM4Ahf" target="_blank" rel="noopener">💬 카톡 상담</a>
-      <a class="b-tel" href="tel:0507-1448-3488">📞 전화 상담</a>
+      <a class="b-kakao" href="https://open.kakao.com/o/sNyM4Ahf" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#i-chat"/></svg>카톡 상담</a>
+      <a class="b-tel" href="tel:0507-1448-3488"><svg width="17" height="17"><use href="#i-call"/></svg>전화 상담</a>
     </div>
     <div class="store">📍 잠실 리센츠 상가 지하 1층 A97호<br>월~토 12:00~20:00 · 일 12:00~19:30</div>
   </section>
@@ -303,64 +538,147 @@ a{color:inherit;text-decoration:none}
   </footer>
 </div>
 
-<div class="dock"><div class="in"><div class="btns">
-  <a class="b-kakao" href="https://open.kakao.com/o/sNyM4Ahf" target="_blank" rel="noopener">💬 카톡 상담</a>
-  <a class="b-tel" href="tel:0507-1448-3488">📞 0507-1448-3488</a>
+<div class="dock" id="dock"><div class="in"><div class="btns">
+  <a class="b-kakao" href="https://open.kakao.com/o/sNyM4Ahf" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#i-chat"/></svg>카톡 상담</a>
+  <a class="b-tel" href="tel:0507-1448-3488"><svg width="17" height="17"><use href="#i-call"/></svg>0507-1448-3488</a>
 </div></div></div>
 
 <script>
 (function(){
   var $ = function(id){ return document.getElementById(id); };
+  function done(n){ var s = $('st' + n); if (s && !s.classList.contains('done')) { s.classList.add('done'); s.querySelector('b').textContent = '✓'; } }
 
-  // ① 카톡 링크
-  $('ktLink').onclick = function(){ $('ktOver').classList.add('on'); };
-  $('ktOk').onclick = function(){
-    $('ktOver').classList.remove('on');
+  /* 나타나기 */
+  var rv = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    rv.forEach(function(el){ io.observe(el); });
+    /* 마지막 상담 칸이 보이면 아래 고정 단추는 숨긴다 */
+    var dio = new IntersectionObserver(function(es){
+      es.forEach(function(e){ $('dock').classList.toggle('hide', e.isIntersecting); });
+    });
+    dio.observe($('ask'));
+  } else {
+    rv.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ① 카톡 링크 */
+  var mode = 'g', vidT = null, vi = 0;
+  var VIDS = [['v0','😹','<b>@funny_cats</b>웃긴 고양이 모음 😹 끝까지 보세요'],
+              ['v1','🎮','<b>@game_daily</b>이 게임 레전드 장면 모음 🔥'],
+              ['v2','🐶','<b>@puppy_life</b>강아지 산책 브이로그 🐾'],
+              ['v3','😂','<b>@lol_clips</b>오늘의 웃긴 영상 TOP 10']];
+  function setMode(m){
+    mode = m;
+    $('mG').classList.toggle('on', m === 'g');
+    $('mN').classList.toggle('on', m === 'n');
+    closeAll();
+  }
+  function closeAll(){
+    $('ktBlock').classList.remove('on'); $('ktShorts').classList.remove('on');
+    clearInterval(vidT); vidT = null;
+  }
+  function showVid(){
+    var v = VIDS[vi % VIDS.length];
+    $('vid').className = 'vid ' + v[0]; $('vidE').textContent = v[1]; $('vidC').innerHTML = v[2];
+  }
+  function openLink(){
+    var ld = $('ktLoad'); ld.classList.remove('go'); void ld.offsetWidth; ld.classList.add('go');
+    $('ktRing').style.display = 'none'; $('ktTap').style.display = 'none';
+    setTimeout(function(){
+      ld.classList.remove('go');
+      if (mode === 'g') { $('ktBlock').classList.add('on'); }
+      else {
+        vi = 0; showVid(); $('ktShorts').classList.add('on');
+        vidT = setInterval(function(){ vi++; showVid(); }, 1700);
+      }
+    }, 650);
+  }
+  $('ktLink').onclick = openLink;
+  $('ktBack').onclick = function(){
+    closeAll();
     $('ktRes').classList.add('on');
-    var t = document.querySelector('.tapme'); if (t) t.style.display = 'none';
+    done(1);
+  };
+  $('mG').onclick = function(){ setMode('g'); };
+  $('mN').onclick = function(){ setMode('n'); };
+  $('ktCmp').onclick = function(){
+    setMode('n');
+    $('ktLink').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(openLink, 450);
+  };
+  $('ktToG').onclick = function(){
+    setMode('g');
+    setTimeout(openLink, 250);
   };
 
-  // ② 필요한 앱
+  /* ② 필요한 앱 */
   var APPS = [
     ['카카오톡','채팅 · 단톡방 · 사진 보내기','대화방 속 링크 · 광고로 인터넷 열기'],
-    ['토스','용돈 받기 · 송금','앱 안 외부 인터넷 · 유튜브 링크'],
+    ['토스','용돈 받기 · 송금','앱 안에서 외부 인터넷 · 유튜브 링크'],
     ['하이클래스','학교 알림 · 공지 · 숙제 확인','앱 안에서 인터넷으로 빠져나가기'],
     ['네이버사전','단어 · 영어 뜻 찾기','사전 안 인터넷 검색 · 유튜브'],
     ['네이버지도','길 찾기 · 버스 · 지하철','지도 안 웹페이지로 빠져나가기'],
-    ['전화','받는 전화 · 거는 전화','—']
+    ['전화','받는 전화 · 거는 전화','']
   ];
-  var tip = $('appTip'), btns = document.querySelectorAll('#apps .app');
-  for (var i = 0; i < btns.length; i++) btns[i].onclick = function(){
-    var a = APPS[+this.dataset.a];
-    for (var j = 0; j < btns.length; j++) btns[j].classList.remove('sel');
-    this.classList.add('sel');
-    tip.className = 'tip';
-    tip.innerHTML = '<span class="ok">✅ ' + a[0] + ' — ' + a[1] + '</span>' +
-      (a[2] === '—' ? '<span class="no" style="color:var(--sub)">평소처럼 그대로 써요</span>'
-                    : '<span class="no">🔒 막는 것 : ' + a[2] + '</span>');
-  };
+  var btns = document.querySelectorAll('#apps .app'), seen = {}, nSeen = 0;
+  Array.prototype.forEach.call(btns, function(b){
+    b.onclick = function(){
+      var i = +b.dataset.a, a = APPS[i];
+      Array.prototype.forEach.call(btns, function(x){ x.classList.remove('sel'); });
+      b.classList.add('sel'); b.classList.add('seen');
+      if (!seen[i]) { seen[i] = 1; nSeen++; }
+      $('appHint').style.display = 'none';
+      var ic = b.querySelector('.ic');
+      $('shIc').style.cssText = ic.style.cssText; $('shIc').innerHTML = ic.innerHTML;
+      $('shNm').textContent = a[0];
+      $('shY').textContent = a[1];
+      if (a[2]) { $('shNrow').style.display = ''; $('shN').textContent = '막는 것 : ' + a[2]; }
+      else { $('shNrow').style.display = 'none'; }
+      var sh = $('sheet'); sh.classList.remove('on'); void sh.offsetWidth; sh.classList.add('on');
+      $('appCnt').innerHTML = nSeen >= 6 ? '🎉 <b>6개 모두</b> 확인했어요! 쓸 건 쓰고, 빠져나가는 길만 막아요'
+                                         : '6개 앱 중 <b>' + nSeen + '</b>개 눌러 봤어요';
+      if (nSeen >= 3) done(2);
+    };
+  });
 
-  // ③ 부모님 폰
-  var sentT;
-  function sent(msg){
-    var s = $('sent'); s.textContent = msg;
-    clearTimeout(sentT); sentT = setTimeout(function(){ s.textContent = ''; }, 2600);
+  /* ③ 부모님 → 아이 */
+  var hours = 2, locked = false, tT = null;
+  function kidSay(msg){
+    var k = $('kidP'); k.classList.remove('flash'); void k.offsetWidth; k.classList.add('flash');
+    var t = $('kToast'); $('kToastT').textContent = msg; t.classList.add('on');
+    clearTimeout(tT); tT = setTimeout(function(){ t.classList.remove('on'); }, 2400);
+    $('cap').innerHTML = '✨ <b>아이 폰에 바로 반영</b>됐어요';
+    done(3);
+  }
+  function gauge(){
+    var off = locked ? 113.1 : 113.1 * (1 - hours / 4);
+    $('gFg').style.strokeDashoffset = off;
+    $('gFg').style.stroke = locked ? '#F5A524' : '#3D6BF0';
+    $('gEm').textContent = locked ? '😴' : '🧒';
+    $('kidLeft').textContent = locked ? '지금 쉬는 중이에요' : '하루 ' + hours + '시간';
   }
   var chips = document.querySelectorAll('#chips .chip');
-  for (var k = 0; k < chips.length; k++) chips[k].onclick = function(){
-    for (var m = 0; m < chips.length; m++) chips[m].classList.remove('on');
-    this.classList.add('on');
-    $('kidLeft').textContent = '오늘 ' + this.dataset.h + '시간 쓸 수 있어요';
-    sent('✨ 아이 폰에 적용됐어요');
-  };
+  Array.prototype.forEach.call(chips, function(c){
+    c.onclick = function(){
+      Array.prototype.forEach.call(chips, function(x){ x.classList.remove('on'); });
+      c.classList.add('on'); hours = +c.dataset.h; gauge();
+      kidSay('오늘은 하루 ' + hours + '시간 쓸 수 있어요');
+    };
+  });
   $('sleepSw').onclick = function(){
     var on = this.classList.toggle('on');
-    sent(on ? '🌙 밤 10시부터 폰이 쉬어요' : '잠자는 시간을 껐어요');
+    kidSay(on ? '밤 10시부터 아침 7시까지 쉬어요 🌙' : '잠자는 시간이 꺼졌어요');
   };
-  $('studySw').onclick = function(){
-    var on = this.classList.toggle('on');
-    $('kidLeft').textContent = on ? '⏸ 지금은 잠깐 쉬는 중이에요' : '오늘 ' + document.querySelector('#chips .on').dataset.h + '시간 쓸 수 있어요';
-    sent(on ? '⏸ 아이 폰이 바로 잠겼어요' : '잠금을 풀었어요');
+  $('lockB').onclick = function(){
+    locked = !locked;
+    this.classList.toggle('on', locked);
+    this.querySelector('span').textContent = locked ? '쉬는 시간 풀어 주기' : '지금 바로 쉬게 하기';
+    $('kLock').classList.toggle('on', locked);
+    gauge();
+    kidSay(locked ? '지금은 잠깐 쉬는 시간이에요' : '다시 쓸 수 있어요');
   };
 })();
 </script>
