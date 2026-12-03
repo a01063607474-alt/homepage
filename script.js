@@ -57,12 +57,13 @@ document.addEventListener('DOMContentLoaded', function () {
     if (first) first.setAttribute('aria-expanded', 'true');
   }
 
-  /* ── 시연 영상: 항상 음소거로 시작 ──
-     (브라우저가 이전 음량을 기억하는 경우가 있어 코드로 한 번 더 못 박음.
-      보고 싶은 분은 재생 후 음량 버튼으로 켤 수 있습니다) */
-  document.querySelectorAll('.vid video').forEach(function (v) {
-    v.muted = true;
-    v.defaultMuted = true;
+  /* ── 영상: 소리 켠 채로, 음량 50% 로 시작 (2026-12-04 대표점장) ──
+     재생 단추를 눌러야 시작하므로 브라우저가 소리를 막지 않는다.
+     아이폰은 음량을 코드로 못 바꿔 폰 음량 그대로 나온다(소리는 켜짐) */
+  document.querySelectorAll('video').forEach(function (v) {
+    v.muted = false;
+    v.defaultMuted = false;
+    v.volume = 0.5;
   });
 
   /* ── 영상: 하나 재생하면 나머지 정지 ── */
