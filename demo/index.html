@@ -294,6 +294,62 @@ svg{display:block}
 
 .foot{margin:34px 22px 0;font-size:11.5px;color:var(--mute);line-height:1.75}
 .foot a{text-decoration:underline}
+/* ===== 12-10 실제 화면 판 ===== */
+.real{position:absolute;top:-12px;left:50%;transform:translateX(-50%);z-index:9;white-space:nowrap;font-size:11.5px;font-weight:800;color:#fff;background:var(--blue);padding:4px 11px;border-radius:99px;box-shadow:0 5px 12px -3px rgba(61,107,240,.45)}
+.phone.rl{height:450px}
+.shot{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.rh{background:#678293;display:block}
+.hot{position:absolute;width:18.4%;height:10.2%;border-radius:24%;z-index:3;background:transparent}
+.hot::before{content:"";position:absolute;inset:-2px;border-radius:26%;box-shadow:0 0 0 2.5px rgba(255,255,255,.95),0 0 0 5px rgba(61,107,240,.85);opacity:0;animation:hotp 2.2s ease-in-out infinite}
+.hot:nth-of-type(2)::before{animation-delay:.35s}.hot:nth-of-type(3)::before{animation-delay:.7s}.hot:nth-of-type(4)::before{animation-delay:1.05s}.hot:nth-of-type(5)::before{animation-delay:1.4s}.hot:nth-of-type(6)::before{animation-delay:1.75s}
+@keyframes hotp{0%,100%{opacity:0;transform:scale(.92)}40%{opacity:1;transform:scale(1)}70%{opacity:0;transform:scale(1.06)}}
+.hot.sel::before{animation:none;opacity:1;box-shadow:0 0 0 3px #fff,0 0 0 6px var(--blue)}
+.hot.seen::after{content:"✓";position:absolute;right:-5px;top:-5px;width:17px;height:17px;border-radius:50%;background:var(--green);color:#fff;font-size:10.5px;font-weight:800;display:grid;place-items:center;box-shadow:0 0 0 2px #fff}
+.rh .hint2{position:absolute;left:0;right:0;margin:0 auto;width:max-content;top:6.6%;bottom:auto;transform:none;z-index:4;white-space:nowrap;background:rgba(20,24,32,.78);color:#fff;font-size:12px;font-weight:700;padding:7px 13px;border-radius:99px}
+.sheet .h .ic.crop{background:url(img/home.jpg) no-repeat;background-size:185.5px auto}
+/* 카톡 인앱 브라우저 → 바로 닫힘 → 실제 토스트 */
+.inb{background:#fff;transform:translateY(100%);transition:transform .26s cubic-bezier(.3,.7,.3,1)}
+.inb.on{display:flex;transform:none;animation:none}
+.inb.out{display:flex;transform:translateY(100%)}
+.ib-top{flex:none;display:flex;align-items:center;gap:10px;padding:30px 12px 9px;border-bottom:1px solid #ECEEF1;font-size:16px;color:#333}
+.ib-top div{flex:1;min-width:0}
+.ib-top b{display:block;font-size:12.5px;font-weight:700}
+.ib-top small{display:block;font-size:10px;color:#9AA1AB;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib-bar{height:2.5px;background:#F0F1F3}
+.ib-bar i{display:block;height:100%;width:0;background:#FEE500}
+.inb.on .ib-bar i{animation:ibl .55s ease-out forwards}
+@keyframes ibl{to{width:72%}}
+.ib-body{flex:1;background:repeating-linear-gradient(180deg,#fff 0 18px,#F6F7F9 18px 30px);opacity:.6}
+.toast{position:absolute;left:50%;bottom:58px;z-index:8;transform:translate(-50%,8px);opacity:0;display:flex;align-items:center;gap:7px;width:max-content;max-width:212px;background:#545358;color:#fff;font-size:11.5px;font-weight:600;line-height:1.35;padding:7px 12px 7px 7px;border-radius:16px;box-shadow:0 6px 16px rgba(0,0,0,.22);transition:opacity .2s,transform .2s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast img{width:22px;height:22px;border-radius:50%;object-fit:cover;flex:none;background:#fff}
+.result .q{display:block;margin-top:6px;padding:8px 10px;border-radius:10px;background:#F2F3F5;font-size:12.5px;font-weight:700;color:#3A3F47}
+/* 3번 : 부모님 버튼 → 아이 폰 실제 화면 */
+.pp{margin:18px auto 0;max-width:330px;background:#F5F7FB;border-radius:20px;padding:12px;box-shadow:0 0 0 1px #E7EAF0 inset}
+.pph{display:flex;align-items:baseline;gap:8px;padding:0 4px 9px}
+.pph b{font-size:14px;font-weight:800}
+.pph small{font-size:11.5px;color:var(--mute);font-weight:600}
+.pbt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pbt button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:#fff;border-radius:14px;padding:10px 11px;box-shadow:0 0 0 1.5px #E3E7EE inset;transition:box-shadow .15s,transform .1s}
+.pbt button:active{transform:scale(.97)}
+.pbt i{font-style:normal;font-size:18px;line-height:1}
+.pbt b{font-size:13.5px;font-weight:800;margin-top:4px}
+.pbt small{font-size:11px;color:var(--mute);font-weight:600}
+.pbt button[data-k=limit].on{box-shadow:0 0 0 2px #F5A524 inset;background:#FFF8EA}
+.pbt button[data-k=dt].on{box-shadow:0 0 0 2px #7C6CF2 inset;background:#F3F1FF}
+.pbt button[data-k=now].on{box-shadow:0 0 0 2px #E5484D inset;background:#FFF1F1}
+.pbt button[data-k=home].on{box-shadow:0 0 0 2px #22A06B inset;background:#EEFAF4}
+.down{display:flex;align-items:center;justify-content:center;gap:6px;margin:14px 0 4px;font-size:12.5px;font-weight:800;color:var(--blue)}
+.down svg{flex:none}
+.kl .screen{display:block;background:#678293;transition:background .25s}
+.kl .screen.lk0{background:#0B1320;padding-top:30px}
+.kl .screen.lk1{background:#111419;padding-top:30px}
+.kl .shot{transition:opacity .22s}
+.kl .shot.fade{opacity:0}
+.kl.flash{animation:kflash .5s ease}
+@keyframes kflash{0%{box-shadow:0 0 0 0 rgba(61,107,240,.55),0 24px 44px -12px rgba(25,31,40,.35)}100%{box-shadow:0 0 0 16px rgba(61,107,240,0),0 24px 44px -12px rgba(25,31,40,.35)}}
+.kcap{max-width:320px;margin:12px auto 0;padding:11px 13px;border-radius:14px;font-size:13.5px;line-height:1.55;color:var(--sub);background:#F5F7FB;text-align:left;min-height:64px}
+.kcap b.t{display:inline-block;font-size:12px;font-weight:800;padding:2px 9px;border-radius:99px;margin-right:6px;color:#fff;vertical-align:1px}
 </style>
 </head>
 <body>
@@ -347,7 +403,7 @@ svg{display:block}
   <section class="card rv" id="s1">
     <span class="step">체험 1 / 3</span>
     <h2>카톡은 그대로,<br>카톡 속 링크는 막혀요</h2>
-    <p class="lead">친구가 보낸 영상 링크를 눌러 보세요.</p>
+    <p class="lead">친구가 보낸 영상 링크를 눌러 보세요.<br>공신폰에서 <b>실제로 일어나는 그대로</b> 보여 드려요.</p>
 
     <div class="seg" role="tablist">
       <button type="button" class="g on" id="mG">🛡️ 시내모바일 공신폰</button>
@@ -382,15 +438,15 @@ svg{display:block}
         </div>
         <div class="inp">＋<span>메시지 입력</span>#</div>
 
-        <!-- 공신폰 : 막힘 -->
-        <div class="lay block" id="ktBlock">
-          <div class="shield"><svg width="46" height="46"><use href="#i-shield"/></svg></div>
-          <b>여기선 인터넷이<br>열리지 않아요</b>
-          <p>카톡 대화는 그대로 할 수 있어요 🙂</p>
-          <button type="button" id="ktBack">카톡으로 돌아가기</button>
-        </div>
+        <!-- 공신폰 : 카톡 안 인터넷 창이 열리자마자 닫힘 (실제 동작) -->
+<div class="lay inb" id="ktInb">
+<div class="ib-top"><span>✕</span><div><b>YouTube</b><small>m.youtube.com/shorts/…</small></div><span>⋮</span></div>
+<div class="ib-bar"><i></i></div>
+<div class="ib-body"></div>
+</div>
+<div class="toast" id="ktToast"><img src="img/app-ic.png" alt="">인터넷 연결은 제한되어 있어요.</div>
 
-        <!-- 일반폰 : 숏폼이 열림 -->
+<!-- 일반폰 : 숏폼이 열림 -->
         <div class="lay shorts" id="ktShorts">
           <div class="vid v0" id="vid"><span id="vidE">😹</span></div>
           <div class="sh-top">숏폼 영상</div>
@@ -407,99 +463,67 @@ svg{display:block}
     </div>
 
     <div class="result" id="ktRes">
-      <b>✅ 막혔죠?</b> 카톡 안의 <b>링크 · 광고</b>로 인터넷이 열리는 길까지 닫아 둬요. 친구들과 채팅 · 단톡방은 평소처럼 써요.
+      <b>✅ 창이 바로 닫혔죠?</b> 실제 공신폰도 이렇게 돼요. 카톡 안 <b>링크 · 광고</b>로 열린 인터넷 창은 바로 닫히고, 이 한 줄만 떠요.<span class="q">💬 「인터넷 연결은 제한되어 있어요.」</span>친구들과 채팅 · 단톡방은 평소처럼 써요.
       <button class="cmp" type="button" id="ktCmp">일반 폰이었다면? 비교해 보기 →</button>
     </div>
   </section>
 
-  <!-- ② 필요한 앱 -->
-  <section class="card rv" id="s2">
-    <span class="step">체험 2 / 3</span>
-    <h2>학교 · 생활에 필요한 앱은<br>그대로 써요</h2>
-    <p class="lead">앱을 하나씩 눌러 보세요. 무엇을 쓰고, 무엇을 막는지 보여 드려요.</p>
+  <!-- ② 필요한 앱 (실제 홈 화면) -->
+<section class="card rv" id="s2">
+<span class="step">체험 2 / 3</span>
+<h2>학교 · 생활에 필요한 앱은<br>그대로 써요</h2>
+<p class="lead">매장 공신폰의 <b>실제 홈 화면</b>이에요. 반짝이는 앱을 눌러 보세요.</p>
 
-    <div class="phone">
-      <div class="screen home">
-        <div class="isl"></div>
-        <div class="sbar"><span>9:41</span><span class="ico"><i></i></span></div>
-        <div class="wid"><b>오후 4:12</b><small>11월 30일 · 오늘도 화이팅 💪</small></div>
-        <div class="grid" id="apps">
-          <button class="app" type="button" data-a="0"><span class="ic" style="background:#FEE500;color:#3A1D1D"><svg width="28" height="28"><use href="#i-chat"/></svg></span>카카오톡</button>
-          <button class="app" type="button" data-a="1"><span class="ic" style="background:#2F6BFF;color:#fff;font-size:24px;font-weight:800">₩</span>토스</button>
-          <button class="app" type="button" data-a="2"><span class="ic" style="background:#22B573;color:#fff;font-size:24px">🔔</span>하이클래스</button>
-          <button class="app" type="button" data-a="3"><span class="ic" style="background:#03C75A;color:#fff;font-size:17px;font-weight:800">A가</span>네이버사전</button>
-          <button class="app" type="button" data-a="4"><span class="ic" style="background:#fff;font-size:25px">📍</span>네이버지도</button>
-          <button class="app" type="button" data-a="5"><span class="ic" style="background:#34C759;color:#fff"><svg width="26" height="26"><use href="#i-call"/></svg></span>전화</button>
-        </div>
-        <div class="hint2" id="appHint">👆 앱을 눌러 보세요</div>
-        <div class="sheet" id="sheet">
-          <div class="grab"></div>
-          <div class="h"><span class="ic" id="shIc"></span><b id="shNm"></b><small>그대로 써요</small></div>
-          <div class="ln y"><i>✓</i><span id="shY"></span></div>
-          <div class="ln n" id="shNrow"><i>✕</i><span id="shN"></span></div>
-        </div>
-      </div>
-    </div>
-    <div class="cnt" id="appCnt">6개 앱 중 <b>0</b>개 눌러 봤어요</div>
-  </section>
+<div class="phone rl">
+<span class="real">📱 실제 공신폰 화면</span>
+<div class="screen rh">
+<img class="shot" src="img/home.jpg" width="360" height="653" alt="공신폰 실제 홈 화면 — 전화, 카카오톡, 토스, 하이클래스, 네이버지도, EBSi 고교강의 등이 깔려 있어요">
+<button class="hot" type="button" data-a="0" style="left:29.7%;top:41.5%" aria-label="카카오톡"></button>
+<button class="hot" type="button" data-a="1" style="left:29.7%;top:69.1%" aria-label="토스"></button>
+<button class="hot" type="button" data-a="2" style="left:53.3%;top:69.1%" aria-label="하이클래스"></button>
+<button class="hot" type="button" data-a="3" style="left:76.4%;top:69.1%" aria-label="네이버지도"></button>
+<button class="hot" type="button" data-a="4" style="left:53.3%;top:82.8%" aria-label="EBSi 고교강의"></button>
+<button class="hot" type="button" data-a="5" style="left:29.7%;top:14.1%" aria-label="전화"></button>
+<div class="hint2" id="appHint">👆 반짝이는 앱을 눌러 보세요</div>
+<div class="sheet" id="sheet">
+<div class="grab"></div>
+<div class="h"><span class="ic crop" id="shIc"></span><b id="shNm"></b><small>그대로 써요</small></div>
+<div class="ln y"><i>✓</i><span id="shY"></span></div>
+<div class="ln n" id="shNrow"><i>✕</i><span id="shN"></span></div>
+</div>
+</div>
+</div>
+<div class="cnt" id="appCnt">6개 앱 중 <b>0</b>개 눌러 봤어요</div>
+</section>
 
-  <!-- ③ 부모님 → 아이 -->
-  <section class="card rv" id="s3">
-    <span class="step">체험 3 / 3</span>
-    <h2>부모님 폰에서 누르면<br>아이 폰에 바로 반영돼요</h2>
-    <p class="lead">앱 설치 없이 링크 하나로 열려요. 눌러서 바꿔 보세요.</p>
+<!-- ③ 부모님 → 아이 (아이 폰은 실제 화면) -->
+<section class="card rv" id="s3">
+<span class="step">체험 3 / 3</span>
+<h2>부모님 폰에서 누르면<br>아이 폰이 바로 바뀌어요</h2>
+<p class="lead">앱 설치 없이 링크 하나로 열려요. 아래 버튼을 눌러 보세요.</p>
 
-    <div class="duo">
-      <div class="phone">
-        <div class="screen par">
-          <div class="isl"></div>
-          <div class="sbar"><span>9:41</span><span class="ico"><i></i></span></div>
-          <div class="ph">👨‍👩‍👧 우리 아이 관리</div>
-          <div class="pbody">
-            <div class="kidc">
-              <div class="gauge">
-                <svg width="44" height="44" viewBox="0 0 44 44"><circle class="bg" cx="22" cy="22" r="18"/><circle class="fg" id="gFg" cx="22" cy="22" r="18" stroke-dasharray="113.1" stroke-dashoffset="56.5"/></svg>
-                <span id="gEm">🧒</span>
-              </div>
-              <div><small>오늘 쓸 수 있는 시간</small><b id="kidLeft">하루 2시간</b></div>
-            </div>
-            <div class="box">
-              <div class="t">⏰ 하루 사용시간</div>
-              <div class="chips" id="chips">
-                <button class="chip" type="button" data-h="1">1시간</button>
-                <button class="chip on" type="button" data-h="2">2시간</button>
-                <button class="chip" type="button" data-h="3">3시간</button>
-              </div>
-            </div>
-            <div class="box">
-              <div class="row">
-                <div>🌙 잠자는 시간<small>밤 10시 ~ 아침 7시</small></div>
-                <button class="sw on" id="sleepSw" type="button" aria-label="잠자는 시간 켜고 끄기"></button>
-              </div>
-            </div>
-            <button class="lockb" id="lockB" type="button"><svg width="15" height="15"><use href="#i-lock"/></svg><span>지금 바로 쉬게 하기</span></button>
-          </div>
-        </div>
-      </div>
+<div class="pp">
+<div class="pph"><b>👨‍👩‍👧 부모님 폰</b><small>링크로 여는 관리 화면</small></div>
+<div class="pbt" id="pbt">
+<button type="button" data-k="limit"><i>⏰</i><b>하루 사용시간</b><small>다 쓰면 잠가요</small></button>
+<button type="button" data-k="dt"><i>🌙</i><b>잠자는 시간</b><small>밤에는 잠가요</small></button>
+<button type="button" data-k="now"><i>🔒</i><b>지금 바로 잠그기</b><small>누르는 순간 잠가요</small></button>
+<button type="button" data-k="home" class="on"><i>✅</i><b>다시 풀어 주기</b><small>평소처럼 써요</small></button>
+</div>
+</div>
 
-      <span class="kidlbl"><i></i>아이 폰</span>
-      <div class="kidp" id="kidP">
-        <div class="screen kh">
-          <div class="isl"></div>
-          <div class="kt2" id="kToast"><small>공신폰 알림</small><span id="kToastT"></span></div>
-          <div class="mg">
-            <i style="background:#FEE500"></i><i style="background:#2F6BFF"></i><i style="background:#22B573"></i>
-            <i style="background:#03C75A"></i><i style="background:#fff"></i><i style="background:#34C759"></i>
-            <i style="background:#FF9F43"></i><i style="background:#A78BFA"></i><i style="background:#F472B6"></i>
-          </div>
-          <div class="klock" id="kLock"><div class="m">🌙</div><b>잠깐 쉬는<br>시간이에요</b><small>부모님이 쉬게 했어요</small></div>
-        </div>
-      </div>
-    </div>
-    <p class="cap" id="cap">왼쪽 <b>부모님 화면</b>을 눌러 보세요 👆</p>
-  </section>
+<div class="down"><svg width="16" height="16"><use href="#i-down"/></svg>아이 폰은 바로 이렇게 바뀌어요</div>
 
-  <!-- 든든한 점 -->
+<div class="phone rl kl" id="kidP">
+<span class="real">📱 실제 공신폰 화면</span>
+<div class="screen" id="kScr">
+<img class="shot" id="kImg" src="img/home.jpg" width="360" height="653" alt="아이 폰 실제 화면">
+</div>
+</div>
+<p class="kcap" id="cap">지금은 <b>평소 화면</b>이에요. 위 <b>부모님 버튼</b>을 눌러 보세요 👆</p>
+</section>
+
+<!-- 든든한 점 -->
   <section class="plus">
     <h2 class="sect rv">그리고, 이런 점이<br>든든해요</h2>
     <div class="pgrid">
@@ -549,141 +573,138 @@ svg{display:block}
 
 <script>
 (function(){
-  var $ = function(id){ return document.getElementById(id); };
-  function done(n){ var s = $('st' + n); if (s && !s.classList.contains('done')) { s.classList.add('done'); s.querySelector('b').textContent = '✓'; } }
+var $ = function(id){ return document.getElementById(id); };
+function done(n){ var s = $('st' + n); if (s && !s.classList.contains('done')) { s.classList.add('done'); s.querySelector('b').textContent = '✓'; } }
 
-  /* 나타나기 */
-  var rv = document.querySelectorAll('.rv');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function(es){
-      es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    rv.forEach(function(el){ io.observe(el); });
-    /* 마지막 상담 칸이 보이면 아래 고정 단추는 숨긴다 */
-    var dio = new IntersectionObserver(function(es){
-      es.forEach(function(e){ $('dock').classList.toggle('hide', e.isIntersecting); });
-    });
-    dio.observe($('ask'));
-  } else {
-    rv.forEach(function(el){ el.classList.add('in'); });
-  }
+/* 나타나기 */
+var rv = document.querySelectorAll('.rv');
+if ('IntersectionObserver' in window) {
+var io = new IntersectionObserver(function(es){
+es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { rootMargin: '0px 0px -8% 0px' });
+rv.forEach(function(el){ io.observe(el); });
+/* 마지막 상담 칸이 보이면 아래 고정 단추는 숨긴다 */
+var dio = new IntersectionObserver(function(es){
+es.forEach(function(e){ $('dock').classList.toggle('hide', e.isIntersecting); });
+});
+dio.observe($('ask'));
+} else {
+rv.forEach(function(el){ el.classList.add('in'); });
+}
 
-  /* ① 카톡 링크 */
-  var mode = 'g', vidT = null, vi = 0;
-  var VIDS = [['v0','😹','<b>@funny_cats</b>웃긴 고양이 모음 😹 끝까지 보세요'],
-              ['v1','🎮','<b>@game_daily</b>이 게임 레전드 장면 모음 🔥'],
-              ['v2','🐶','<b>@puppy_life</b>강아지 산책 브이로그 🐾'],
-              ['v3','😂','<b>@lol_clips</b>오늘의 웃긴 영상 TOP 10']];
-  function setMode(m){
-    mode = m;
-    $('mG').classList.toggle('on', m === 'g');
-    $('mN').classList.toggle('on', m === 'n');
-    closeAll();
-  }
-  function closeAll(){
-    $('ktBlock').classList.remove('on'); $('ktShorts').classList.remove('on');
-    clearInterval(vidT); vidT = null;
-  }
-  function showVid(){
-    var v = VIDS[vi % VIDS.length];
-    $('vid').className = 'vid ' + v[0]; $('vidE').textContent = v[1]; $('vidC').innerHTML = v[2];
-  }
-  function openLink(){
-    var ld = $('ktLoad'); ld.classList.remove('go'); void ld.offsetWidth; ld.classList.add('go');
-    $('ktRing').style.display = 'none'; $('ktTap').style.display = 'none';
-    setTimeout(function(){
-      ld.classList.remove('go');
-      if (mode === 'g') { $('ktBlock').classList.add('on'); }
-      else {
-        vi = 0; showVid(); $('ktShorts').classList.add('on');
-        vidT = setInterval(function(){ vi++; showVid(); }, 1700);
-      }
-    }, 650);
-  }
-  $('ktLink').onclick = openLink;
-  $('ktBack').onclick = function(){
-    closeAll();
-    $('ktRes').classList.add('on');
-    done(1);
-  };
-  $('mG').onclick = function(){ setMode('g'); };
-  $('mN').onclick = function(){ setMode('n'); };
-  $('ktCmp').onclick = function(){
-    setMode('n');
-    $('ktLink').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    setTimeout(openLink, 450);
-  };
-  $('ktToG').onclick = function(){
-    setMode('g');
-    setTimeout(openLink, 250);
-  };
+/* ① 카톡 링크 — 공신폰 : 인터넷 창이 열리자마자 닫히고 안내 한 줄 (자녀앱 실제 동작 그대로) */
+var mode = 'g', vidT = null, vi = 0, busy = false, tm = [];
+var VIDS = [['v0','😹','<b>@funny_cats</b>웃긴 고양이 모음 😹 끝까지 보세요'],
+['v1','🎮','<b>@game_daily</b>이 게임 레전드 장면 모음 🔥'],
+['v2','🐶','<b>@puppy_life</b>강아지 산책 브이로그 🐾'],
+['v3','😂','<b>@lol_clips</b>오늘의 웃긴 영상 TOP 10']];
+function later(f, ms){ tm.push(setTimeout(f, ms)); }
+function setMode(m){
+mode = m;
+$('mG').classList.toggle('on', m === 'g');
+$('mN').classList.toggle('on', m === 'n');
+closeAll();
+}
+function closeAll(){
+tm.forEach(clearTimeout); tm = []; busy = false;
+$('ktInb').classList.remove('on', 'out'); $('ktToast').classList.remove('on');
+$('ktShorts').classList.remove('on');
+clearInterval(vidT); vidT = null;
+$('ktRing').style.display = ''; $('ktTap').style.display = '';
+}
+function showVid(){
+var v = VIDS[vi % VIDS.length];
+$('vid').className = 'vid ' + v[0]; $('vidE').textContent = v[1]; $('vidC').innerHTML = v[2];
+}
+function openLink(){
+if (busy) return; busy = true;
+$('ktRing').style.display = 'none'; $('ktTap').style.display = 'none';
+if (mode === 'g') {
+var ib = $('ktInb');
+ib.classList.remove('out'); ib.classList.add('on');
+later(function(){ ib.classList.add('out'); }, 700);
+later(function(){ ib.classList.remove('on', 'out'); $('ktToast').classList.add('on'); }, 960);
+later(function(){ $('ktRes').classList.add('on'); done(1); }, 1250);
+later(function(){ $('ktToast').classList.remove('on'); busy = false; $('ktRing').style.display = ''; }, 3400);
+} else {
+var ld = $('ktLoad'); ld.classList.remove('go'); void ld.offsetWidth; ld.classList.add('go');
+later(function(){
+ld.classList.remove('go');
+vi = 0; showVid(); $('ktShorts').classList.add('on');
+vidT = setInterval(function(){ vi++; showVid(); }, 1700);
+busy = false;
+}, 650);
+}
+}
+$('ktLink').onclick = openLink;
+$('mG').onclick = function(){ setMode('g'); };
+$('mN').onclick = function(){ setMode('n'); };
+$('ktCmp').onclick = function(){
+setMode('n');
+$('ktLink').scrollIntoView({ behavior: 'smooth', block: 'center' });
+later(openLink, 450);
+};
+$('ktToG').onclick = function(){
+setMode('g');
+later(openLink, 250);
+};
 
-  /* ② 필요한 앱 */
-  var APPS = [
-    ['카카오톡','채팅 · 단톡방 · 사진 보내기','대화방 속 링크 · 광고로 인터넷 열기'],
-    ['토스','용돈 받기 · 송금','앱 안에서 외부 인터넷 · 유튜브 링크'],
-    ['하이클래스','학교 알림 · 공지 · 숙제 확인','앱 안에서 인터넷으로 빠져나가기'],
-    ['네이버사전','단어 · 영어 뜻 찾기','사전 안 인터넷 검색 · 유튜브'],
-    ['네이버지도','길 찾기 · 버스 · 지하철','지도 안 웹페이지로 빠져나가기'],
-    ['전화','받는 전화 · 거는 전화','']
-  ];
-  var btns = document.querySelectorAll('#apps .app'), seen = {}, nSeen = 0;
-  Array.prototype.forEach.call(btns, function(b){
-    b.onclick = function(){
-      var i = +b.dataset.a, a = APPS[i];
-      Array.prototype.forEach.call(btns, function(x){ x.classList.remove('sel'); });
-      b.classList.add('sel'); b.classList.add('seen');
-      if (!seen[i]) { seen[i] = 1; nSeen++; }
-      $('appHint').style.display = 'none';
-      var ic = b.querySelector('.ic');
-      $('shIc').style.cssText = ic.style.cssText; $('shIc').innerHTML = ic.innerHTML;
-      $('shNm').textContent = a[0];
-      $('shY').textContent = a[1];
-      if (a[2]) { $('shNrow').style.display = ''; $('shN').textContent = '막는 것 : ' + a[2]; }
-      else { $('shNrow').style.display = 'none'; }
-      var sh = $('sheet'); sh.classList.remove('on'); void sh.offsetWidth; sh.classList.add('on');
-      $('appCnt').innerHTML = nSeen >= 6 ? '🎉 <b>6개 모두</b> 확인했어요! 쓸 건 쓰고, 빠져나가는 길만 막아요'
-                                         : '6개 앱 중 <b>' + nSeen + '</b>개 눌러 봤어요';
-      if (nSeen >= 3) done(2);
-    };
-  });
+/* ② 필요한 앱 — 실제 홈 화면 위 자리 (원본 360×653 기준 아이콘 가운데) */
+var APPS = [
+['카카오톡','채팅 · 단톡방 · 사진 보내기','대화방 속 링크 · 광고 · 숏폼', 140, 304],
+['토스','용돈 받기 · 송금','앱 안 외부 인터넷 · 유튜브 링크', 140, 484],
+['하이클래스','학교 알림 · 공지 · 숙제 확인','앱 안에서 인터넷으로 빠져나가기', 225, 484],
+['네이버지도','길 찾기 · 버스 · 지하철','지도 안 웹페이지로 빠져나가기', 308, 484],
+['EBSi 고교강의','인강 듣기 · 강의 자료','앱 밖 유튜브 · 인터넷으로 빠져나가기', 225, 574],
+['전화','받는 전화 · 거는 전화','', 140, 125]
+];
+var hots = document.querySelectorAll('#s2 .hot'), seen = {}, nSeen = 0, K = 34 / 66;
+Array.prototype.forEach.call(hots, function(b){
+b.onclick = function(){
+var i = +b.dataset.a, a = APPS[i];
+Array.prototype.forEach.call(hots, function(x){ x.classList.remove('sel'); });
+b.classList.add('sel'); b.classList.add('seen');
+if (!seen[i]) { seen[i] = 1; nSeen++; }
+$('appHint').style.display = 'none';
+$('shIc').style.backgroundPosition = (-(a[3] - 33) * K) + 'px ' + (-(a[4] - 33) * K) + 'px';
+$('shNm').textContent = a[0];
+$('shY').textContent = a[1];
+if (a[2]) { $('shNrow').style.display = ''; $('shN').textContent = '막는 것 : ' + a[2]; }
+else { $('shNrow').style.display = 'none'; }
+var sh = $('sheet'); sh.classList.remove('on'); void sh.offsetWidth; sh.classList.add('on');
+$('appCnt').innerHTML = nSeen >= 6 ? '🎉 <b>6개 모두</b> 확인했어요! 쓸 건 쓰고, 빠져나가는 길만 막아요'
+: '6개 앱 중 <b>' + nSeen + '</b>개 눌러 봤어요';
+if (nSeen >= 3) done(2);
+};
+});
 
-  /* ③ 부모님 → 아이 */
-  var hours = 2, locked = false, tT = null;
-  function kidSay(msg){
-    var k = $('kidP'); k.classList.remove('flash'); void k.offsetWidth; k.classList.add('flash');
-    var t = $('kToast'); $('kToastT').textContent = msg; t.classList.add('on');
-    clearTimeout(tT); tT = setTimeout(function(){ t.classList.remove('on'); }, 2400);
-    $('cap').innerHTML = '✨ <b>아이 폰에 바로 반영</b>됐어요';
-    done(3);
-  }
-  function gauge(){
-    var off = locked ? 113.1 : 113.1 * (1 - hours / 4);
-    $('gFg').style.strokeDashoffset = off;
-    $('gFg').style.stroke = locked ? '#F5A524' : '#3D6BF0';
-    $('gEm').textContent = locked ? '😴' : '🧒';
-    $('kidLeft').textContent = locked ? '지금 쉬는 중이에요' : '하루 ' + hours + '시간';
-  }
-  var chips = document.querySelectorAll('#chips .chip');
-  Array.prototype.forEach.call(chips, function(c){
-    c.onclick = function(){
-      Array.prototype.forEach.call(chips, function(x){ x.classList.remove('on'); });
-      c.classList.add('on'); hours = +c.dataset.h; gauge();
-      kidSay('오늘은 하루 ' + hours + '시간 쓸 수 있어요');
-    };
-  });
-  $('sleepSw').onclick = function(){
-    var on = this.classList.toggle('on');
-    kidSay(on ? '밤 10시부터 아침 7시까지 쉬어요 🌙' : '잠자는 시간이 꺼졌어요');
-  };
-  $('lockB').onclick = function(){
-    locked = !locked;
-    this.classList.toggle('on', locked);
-    this.querySelector('span').textContent = locked ? '쉬는 시간 풀어 주기' : '지금 바로 쉬게 하기';
-    $('kLock').classList.toggle('on', locked);
-    gauge();
-    kidSay(locked ? '지금은 잠깐 쉬는 시간이에요' : '다시 쓸 수 있어요');
-  };
+/* ③ 부모님 버튼 → 아이 폰 실제 화면 */
+var KID = {
+home:  ['img/home.jpg', '', '#22A06B', '평소 화면', '필요한 앱은 평소처럼 쓸 수 있어요.'],
+limit: ['img/lock-limit.jpg', 'lk1', '#F5A524', '하루 사용시간 끝', '정한 시간을 다 쓰면 이렇게 잠겨요. 긴급전화는 그대로 되고, 아이가 「더 쓰고 싶다고 알리기」를 누르면 부모님께 알려 드려요.'],
+dt:    ['img/lock-dt.jpg', 'lk0', '#7C6CF2', '잠자는 시간', '정해 둔 시간이 되면 이렇게 잠기고, 끝나는 시간에 저절로 풀려요.'],
+now:   ['img/lock-now.jpg', 'lk0', '#E5484D', '지금 바로 잠금', '부모님이 누르는 순간 잠겨요. 정한 시간이 지나면 저절로 풀려요.']
+};
+for (var k in KID) { var im = new Image(); im.src = KID[k][0]; }
+var pb = document.querySelectorAll('#pbt button'), cur = 'home';
+Array.prototype.forEach.call(pb, function(b){
+b.onclick = function(){
+var k = b.dataset.k, d = KID[k];
+Array.prototype.forEach.call(pb, function(x){ x.classList.toggle('on', x === b); });
+var img = $('kImg'), scr = $('kScr'), kp = $('kidP');
+$('cap').innerHTML = '<b class="t" style="background:' + d[2] + '">' + d[3] + '</b>' + d[4];
+kp.classList.remove('flash'); void kp.offsetWidth; kp.classList.add('flash');
+if (k !== 'home' || cur !== 'home') done(3);
+if (k === cur) return;
+cur = k;
+img.classList.add('fade');
+setTimeout(function(){
+img.src = d[0];
+scr.className = 'screen' + (d[1] ? ' ' + d[1] : '');
+img.classList.remove('fade');
+}, 180);
+};
+});
 })();
 </script>
 </body>
