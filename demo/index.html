@@ -189,8 +189,8 @@ svg{display:block}
 .sheet .grab{width:36px;height:4px;border-radius:99px;background:#DADDE2;margin:0 auto 10px}
 .sheet .h{display:flex;align-items:center;gap:9px;margin-bottom:10px}
 .sheet .h .ic{width:34px;height:34px;border-radius:11px;box-shadow:none}
-.sheet .h b{font-size:15px;font-weight:800}
-.sheet .h small{margin-left:auto;font-size:11px;font-weight:700;color:var(--green);background:var(--greenS);padding:3px 8px;border-radius:99px}
+.sheet .h b{font-size:15px;font-weight:800;min-width:0}
+.sheet .h small{margin-left:auto;white-space:nowrap;font-size:11px;font-weight:700;color:var(--green);background:var(--greenS);padding:3px 8px;border-radius:99px}
 .ln{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.45;padding:8px 10px;border-radius:12px}
 .ln + .ln{margin-top:6px}
 .ln.y{background:var(--greenS);color:#0E5C3D}
@@ -259,10 +259,10 @@ svg{display:block}
 .pl .e{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;margin-bottom:12px}
 .pl b{display:block;font-size:15.5px;font-weight:800;line-height:1.35;letter-spacing:-.3px}
 .pl span{display:block;margin-top:5px;font-size:13px;color:var(--sub);line-height:1.5}
-.pl.hot{box-shadow:0 0 0 1.5px rgba(255,122,89,.28),var(--sh)}
-.pl.hot>b{color:var(--ink)}
-.pl.hot span b.x{display:inline;font-size:inherit;color:var(--ink);font-weight:800}
-.pl.hot em{display:block;margin-top:7px;font-style:normal;font-size:12.5px;font-weight:700;color:#D9603F;line-height:1.4}
+.pl.deal{box-shadow:0 0 0 1.5px rgba(255,122,89,.28),var(--sh)}
+.pl.deal>b{color:var(--ink)}
+.pl.deal span b.x{display:inline;font-size:inherit;color:var(--ink);font-weight:800}
+.pl.deal em{display:block;margin-top:7px;font-style:normal;font-size:12.5px;font-weight:700;color:#D9603F;line-height:1.4}
 
 /* 시작 순서 */
 .how{margin:34px 16px 0;background:#fff;border-radius:28px;box-shadow:var(--sh);padding:24px 20px}
@@ -306,7 +306,8 @@ svg{display:block}
 .hot.sel::before{animation:none;opacity:1;box-shadow:0 0 0 3px #fff,0 0 0 6px var(--blue)}
 .hot.seen::after{content:"✓";position:absolute;right:-5px;top:-5px;width:17px;height:17px;border-radius:50%;background:var(--green);color:#fff;font-size:10.5px;font-weight:800;display:grid;place-items:center;box-shadow:0 0 0 2px #fff}
 .rh .hint2{position:absolute;left:0;right:0;margin:0 auto;width:max-content;top:6.6%;bottom:auto;transform:none;z-index:4;white-space:nowrap;background:rgba(20,24,32,.78);color:#fff;font-size:12px;font-weight:700;padding:7px 13px;border-radius:99px}
-.sheet .h .ic.crop{background:url(img/home.jpg) no-repeat;background-size:185.5px auto}
+.shx{flex:none;width:30px;height:30px;border:0;border-radius:50%;background:#F1F3F6;color:#6B7684;font-size:13px;font-weight:800;display:grid;place-items:center;cursor:pointer}
+.sheet .h .ic.crop{background:url(img/home2.jpg) no-repeat;background-size:185.5px auto}
 /* 카톡 인앱 브라우저 → 바로 닫힘 → 실제 토스트 */
 .inb{background:#fff;transform:translateY(100%);transition:transform .26s cubic-bezier(.3,.7,.3,1)}
 .inb.on{display:flex;transform:none;animation:none}
@@ -477,7 +478,7 @@ svg{display:block}
 <div class="phone rl">
 <span class="real">📱 실제 공신폰 화면</span>
 <div class="screen rh">
-<img class="shot" src="img/home.jpg" width="360" height="653" alt="공신폰 실제 홈 화면 — 전화, 카카오톡, 토스, 하이클래스, 네이버지도, EBSi 고교강의 등이 깔려 있어요">
+<img class="shot" src="img/home2.jpg" width="360" height="653" alt="공신폰 실제 홈 화면 — 전화, 카카오톡, 토스, 하이클래스, 네이버지도, EBSi 고교강의 등이 깔려 있어요">
 <button class="hot" type="button" data-a="0" style="left:29.7%;top:41.5%" aria-label="카카오톡"></button>
 <button class="hot" type="button" data-a="1" style="left:29.7%;top:69.1%" aria-label="토스"></button>
 <button class="hot" type="button" data-a="2" style="left:53.3%;top:69.1%" aria-label="하이클래스"></button>
@@ -487,7 +488,7 @@ svg{display:block}
 <div class="hint2" id="appHint">👆 반짝이는 앱을 눌러 보세요</div>
 <div class="sheet" id="sheet">
 <div class="grab"></div>
-<div class="h"><span class="ic crop" id="shIc"></span><b id="shNm"></b><small>그대로 써요</small></div>
+<div class="h"><span class="ic crop" id="shIc"></span><b id="shNm"></b><small>그대로 써요</small><button type="button" class="shx" id="shX" aria-label="닫기">✕</button></div>
 <div class="ln y"><i>✓</i><span id="shY"></span></div>
 <div class="ln n" id="shNrow"><i>✕</i><span id="shN"></span></div>
 </div>
@@ -517,7 +518,7 @@ svg{display:block}
 <div class="phone rl kl" id="kidP">
 <span class="real">📱 실제 공신폰 화면</span>
 <div class="screen" id="kScr">
-<img class="shot" id="kImg" src="img/home.jpg" width="360" height="653" alt="아이 폰 실제 화면">
+<img class="shot" id="kImg" src="img/home2.jpg" width="360" height="653" alt="아이 폰 실제 화면">
 </div>
 </div>
 <p class="kcap" id="cap">지금은 <b>평소 화면</b>이에요. 위 <b>부모님 버튼</b>을 눌러 보세요 👆</p>
@@ -530,7 +531,7 @@ svg{display:block}
       <div class="pl rv"><div class="e" style="background:var(--coralS);color:var(--coral)"><svg width="22" height="22"><use href="#i-lock"/></svg></div><b>아이 혼자서는<br>못 풀어요</b><span>초기화해도 매장에서 잡아 드린 계정이 있어야 해요.</span></div>
       <div class="pl rv"><div class="e" style="background:var(--blueS);color:var(--blue)"><svg width="22" height="22"><use href="#i-tool"/></svg></div><b>처음 한 번만<br>오시면 돼요</b><span>그다음엔 전화 · 카톡 한 통이면 원격으로 잡아 드려요.</span></div>
       <div class="pl rv"><div class="e" style="background:var(--warmS);color:var(--warm)"><svg width="22" height="22"><use href="#i-sync"/></svg></div><b>새 우회 길은<br>알아서 막혀요</b><span>막는 기능이 자동 업데이트로 계속 들어가요.</span></div>
-      <div class="pl hot rv"><div class="e" style="background:var(--coralS);font-size:20px">🔥</div><b>파격 할인<br>개통 조건</b><span>부가서비스 · 제휴카드 <b class="x">없이도</b> 파격 할인으로 개통해요.</span><em>지금 쓰던 폰 그대로도 작업이 가능해요!</em></div>
+      <div class="pl deal rv"><div class="e" style="background:var(--coralS);font-size:20px">🔥</div><b>파격 할인<br>개통 조건</b><span>부가서비스 · 제휴카드 <b class="x">없이도</b> 파격 할인으로 개통해요.</span><em>지금 쓰던 폰 그대로도 작업이 가능해요!</em></div>
     </div>
   </section>
 
@@ -658,7 +659,21 @@ var APPS = [
 ['EBSi 고교강의','인강 듣기 · 강의 자료','앱 밖 유튜브 · 인터넷으로 빠져나가기', 225, 574],
 ['전화','받는 전화 · 거는 전화','', 140, 125]
 ];
-var hots = document.querySelectorAll('#s2 .hot'), seen = {}, nSeen = 0, K = 34 / 66;
+var hots = document.querySelectorAll('#s2 .hot'), seen = {}, nSeen = 0, K = 34 / 66, shPushed = false;
+function shClose(){
+var sh = $('sheet'); if (!sh.classList.contains('on')) return;
+sh.classList.remove('on');
+Array.prototype.forEach.call(hots, function(x){ x.classList.remove('sel'); });
+}
+/* 폰 「뒤로」 → 페이지를 나가지 않고 앱 설명만 닫는다 */
+window.addEventListener('popstate', function(){ shPushed = false; shClose(); });
+function shBack(){ if (shPushed) { history.back(); } else { shClose(); } }
+$('shX').onclick = shBack;
+/* 아이콘 말고 화면 빈 곳을 누르면 닫기 */
+$('sheet').parentNode.addEventListener('click', function(e){
+if (e.target.closest('.hot') || e.target.closest('#sheet')) return;
+shBack();
+});
 Array.prototype.forEach.call(hots, function(b){
 b.onclick = function(){
 var i = +b.dataset.a, a = APPS[i];
@@ -671,7 +686,8 @@ $('shNm').textContent = a[0];
 $('shY').textContent = a[1];
 if (a[2]) { $('shNrow').style.display = ''; $('shN').textContent = '막는 것 : ' + a[2]; }
 else { $('shNrow').style.display = 'none'; }
-var sh = $('sheet'); sh.classList.remove('on'); void sh.offsetWidth; sh.classList.add('on');
+var sh = $('sheet'); var was = sh.classList.contains('on'); sh.classList.remove('on'); void sh.offsetWidth; sh.classList.add('on');
+if (!was) { try { history.pushState({ snSheet: 1 }, ''); shPushed = true; } catch (e) {} }
 $('appCnt').innerHTML = nSeen >= 6 ? '🎉 <b>6개 모두</b> 확인했어요! 쓸 건 쓰고, 빠져나가는 길만 막아요'
 : '6개 앱 중 <b>' + nSeen + '</b>개 눌러 봤어요';
 if (nSeen >= 3) done(2);
@@ -680,7 +696,7 @@ if (nSeen >= 3) done(2);
 
 /* ③ 부모님 버튼 → 아이 폰 실제 화면 */
 var KID = {
-home:  ['img/home.jpg', '', '#22A06B', '평소 화면', '필요한 앱은 평소처럼 쓸 수 있어요.'],
+home:  ['img/home2.jpg', '', '#22A06B', '평소 화면', '필요한 앱은 평소처럼 쓸 수 있어요.'],
 limit: ['img/lock-limit.jpg', 'lk1', '#F5A524', '하루 사용시간 끝', '정한 시간을 다 쓰면 이렇게 잠겨요. 긴급전화는 그대로 되고, 아이가 「더 쓰고 싶다고 알리기」를 누르면 부모님께 알려 드려요.'],
 dt:    ['img/lock-dt.jpg', 'lk0', '#7C6CF2', '잠자는 시간', '정해 둔 시간이 되면 이렇게 잠기고, 끝나는 시간에 저절로 풀려요.'],
 now:   ['img/lock-now.jpg', 'lk0', '#E5484D', '지금 바로 잠금', '부모님이 누르는 순간 잠겨요. 정한 시간이 지나면 저절로 풀려요.']
