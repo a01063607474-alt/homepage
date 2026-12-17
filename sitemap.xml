@@ -126,4 +126,10 @@
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
+    <url>
+        <loc>https://xn--220bu2qh5al4oi8f.com/%EC%86%A1%ED%8C%8C%ED%9C%B4%EB%8C%80%ED%8F%B0%EC%84%B1%EC%A7%80/</loc>
+        <lastmod>2026-12-18</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
 </urlset>
