@@ -93,3 +93,14 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
 });
+
+/* ── 방문 세기 (2026-12-27 · 처리방침 1-가) — 광고용 신호는 끈다 ── */
+(function () {
+  if (!/(^|\.)xn--220bu2qh5al4oi8f\.com$/.test(location.hostname)) return;
+  var id = 'G-FZ6RS4C1XB', t = document.createElement('script');
+  t.async = true; t.src = 'https://www.googletagmanager.com/gtag/js?id=' + id; document.head.appendChild(t);
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', id, { allow_google_signals: false, allow_ad_personalization_signals: false });
+})();
